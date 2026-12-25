@@ -3,7 +3,7 @@
 const GROUPS = [
   { name: "감정·관계", color: "#b9545c", files: [
     { dir: "room-4-u", name: "ROOM 4 U", desc: "애정 네 분류", find: "룸포유 하트 심장", ready: true },
-    { dir: "what-are-we", name: "WHAT ARE WE", desc: "관계성 고찰", find: "왓아위", ready: false },
+    { dir: "what-are-we", name: "WHAT ARE WE", desc: "관계성 고찰", find: "왓아위", ready: true },
     { dir: "flora-file", name: "FLORA FILE", desc: "어울리는 꽃", find: "플로라 파일", ready: true },
     { dir: "echo-lab", name: "ECHO LAB", desc: "감정을 소리로", find: "에코랩 음향", ready: false }
   ]},
@@ -13,7 +13,7 @@ const GROUPS = [
   ]},
   { name: "커플 체크", color: "#a3621a", files: [
     { dir: "check-mate", name: "CHECK♡MATE", desc: "커플 체크리스트", find: "체크메이트", ready: true },
-    { dir: "hold-me", name: "HOLD ME", desc: "애착 욕구", find: "홀드미", ready: false },
+    { dir: "hold-me", name: "HOLD ME", desc: "애착 욕구", find: "홀드미", ready: true },
     { dir: "hands-off", name: "HANDS OFF", desc: "이성 허용 목록", find: "핸즈오프", ready: false },
     { dir: "leaf-me-alone", name: "LEAF ME ALONE", desc: "애사친 범위표", find: "깻잎", ready: false },
     { dir: "no-comment", name: "NO COMMENT", desc: "열애설 반응", find: "노코멘트 가십", ready: true },
@@ -21,7 +21,7 @@ const GROUPS = [
   ]},
   { name: "보고서·평가", color: "#2f6f73", files: [
     { dir: "lift-me", name: "LIFT ME", desc: "부양력", find: "리프트미", ready: true },
-    { dir: "human-error", name: "HUMAN ERROR", desc: "인간성 품질 검사", find: "휴먼에러", ready: false },
+    { dir: "human-error", name: "HUMAN ERROR", desc: "인간성 품질 검사", find: "휴먼에러", ready: true },
     { dir: "net-worth-it", name: "NET WORTH IT", desc: "자산내역", find: "넷워스잇", ready: true },
     { dir: "no-returns", name: "NO RETURNS", desc: "이상형 부합도", find: "노리턴즈", ready: true },
     { dir: "happy-you-year", name: "HAPPY YOU YEAR", desc: "연말 만족도 조사", find: "해피유이어", ready: true }
