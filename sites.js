@@ -8,7 +8,7 @@ const GROUPS = [
     { dir: "echo-lab", name: "ECHO LAB", desc: "감정을 소리로", find: "에코랩 음향", ready: false }
   ]},
   { name: "세계관·공간", color: "#5b6b4a", files: [
-    { dir: "open-house", name: "OPEN HOUSE", desc: "집 평면도", find: "오픈하우스 인테리어", ready: false },
+    { dir: "open-house", name: "OPEN HOUSE", desc: "집 평면도", find: "오픈하우스 인테리어", ready: true },
     { dir: "handle-with-fear", name: "HANDLE WITH FEAR", desc: "인외 관리 지침", find: "핸들위드피어 나폴리탄 괴담", ready: true }
   ]},
   { name: "커플 체크", color: "#a3621a", files: [
