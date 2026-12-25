@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>저장소</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;align-items:center;color:#1f2829;background:#d5dbdc;font:400 15px/1.4 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(1180px,100%);margin:0 auto;padding:14px 20px}
+.cab{background:#f1f3f2;border-radius:8px;padding:14px 24px 22px;box-shadow:inset 0 2px 0 #fff,0 20px 30px -16px #1f282980}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+h1{margin:0;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+input{width:min(230px,56%);height:44px;padding:0 14px;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #84908f;border-radius:5px}
+input::placeholder{color:#5d6867}
+:focus-visible{outline:3px solid #1f2829;outline-offset:2px}
+#groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+section{grid-column:span var(--n)}
+h2{margin:0 0 6px;font-size:15px;color:var(--c)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+/* 서랍 하나 = 사이트 하나 */
+a{display:flex;flex-direction:column;height:116px;padding:5px 5px 0;text-align:center;background:var(--c);border-radius:5px;color:inherit;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff59,0 2px 3px #1f282966;transition:transform .16s,box-shadow .16s}
+.card{flex:1;padding:6px 8px 0;background:#fff;border-radius:3px;overflow:hidden}
+svg{display:block;width:46px;height:46px;margin:0 auto 3px}
+.a{fill:var(--c)}.t{fill:var(--t)}.w{fill:#fff}
+.s,.l,.k{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.l{stroke:var(--t)}.k{stroke:#fff;stroke-width:2.6}
+b{display:block;font:700 20px/22px "Barlow Condensed","IBM Plex Sans KR",sans-serif;white-space:nowrap}
+i{display:block;font-style:normal;font-size:14px;color:#475253;white-space:nowrap}
+.grip{flex:none;align-self:center;width:40px;height:5px;margin:4px 0;border-radius:2px 2px 6px 6px;background:#fff;opacity:.88;box-shadow:0 2px 2px #0004}
+a:hover,a:focus-visible{transform:translateY(-4px);box-shadow:inset 0 1px 0 #ffffff59,0 12px 14px -4px #1f282999}
+li{transition:opacity .16s}.off{opacity:.16}
+#none{margin:14px 0 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;background:#1f2829;color:#fff;border-radius:5px;visibility:hidden;opacity:0;transition:.2s}
+.toast.on{visibility:visible;opacity:1}
+[hidden]{display:none!important}
+@media(max-width:1000px){#groups{grid-template-columns:1fr}section{grid-column:auto}ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ main{padding:0}.cab{border-radius:0;padding:14px 12px 28px;min-height:100vh}h1{font-size:25px}
+ #groups{gap:16px}ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ a{height:112px;padding:4px 4px 0}.card{padding:6px 5px 0}svg{width:44px;height:44px}b{font-size:18px}i{font-size:13px}
+ .off,.empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main><div class="cab">
+ <header><h1>저장소</h1><input id="q" type="search" placeholder="찾기" aria-label="사이트 찾기" autocomplete="off"></header>
+ <div id="groups"></div>
+ <p id="none" hidden>맞는 사이트가 없어요. 다른 말로 찾아보세요.</p>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="sites.js"></script>
+<script>
+const $=id=>document.getElementById(id),q=$('q');
+const norm=s=>s.toLowerCase().replace(/[\s·&♡]/g,'');
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const tint=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.42+255*.58).toString(16).padStart(2,'0')).join('');
+const views=GROUPS.map(g=>{
+ const el=mk('section'),ul=mk('ul');
+ el.style.setProperty('--c',g.color);el.style.setProperty('--t',tint(g.color));el.style.setProperty('--n',g.files.length>4?6:g.files.length);
+ const files=g.files.map(f=>{
+  const li=mk('li'),a=mk('a'),c=mk('span','card');
+  a.href=f.url||f.dir+'/';c.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+(ICONS[f.dir]||ICONS.default)+'</svg>';c.append(mk('b','',f.name),mk('i','',f.desc));a.append(c,mk('span','grip'));
+  if(!f.ready)a.onclick=e=>{e.preventDefault();say(f.name+' 파일은 아직 넣기 전이에요.')};
+  li.append(a);ul.append(li);return{li,a,key:norm(f.name+f.desc+(f.find||'')+g.name)};
+ });
+ el.append(mk('h2','',g.name),ul);$('groups').append(el);return{el,files};
+});
+function draw(){
+ const w=norm(q.value);let total=0;
+ views.forEach(v=>{let n=0;v.files.forEach(f=>{const ok=f.key.includes(w);f.li.classList.toggle('off',!ok);f.a.tabIndex=ok?0:-1;n+=ok});
+  v.el.classList.toggle('empty',!n);total+=n});
+ $('none').hidden=total>0;
+}
+let tm;function say(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)}
+/* 긴 이름은 칸에 맞게 줄이기 */
+function fit(){document.querySelectorAll('.card b').forEach(b=>{b.style.fontSize='';
+ const r=b.clientWidth/b.scrollWidth;if(r<1)b.style.fontSize=Math.floor(parseFloat(getComputedStyle(b).fontSize)*r*10)/10+'px'})}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
+q.oninput=draw;draw();fit();
+</script>
+</body>
+</html>

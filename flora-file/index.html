@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FLORA FILE · 두 사람의 꽃 표본첩</title>
+<meta name="description" content="AI가 고른 꽃과, 서로를 꽃으로 보는 네 개의 시선을 표본첩으로 엮는 OOC 결과 뷰어" />
+<meta name="theme-color" content="#eee6d7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23eee6d7'/%3E%3Cg transform='translate(16 14)'%3E%3Cg fill='%23b3262e'%3E%3Cellipse rx='4' ry='7' transform='translate(0 -5)'/%3E%3Cellipse rx='4' ry='7' transform='rotate(72) translate(0 -5)'/%3E%3Cellipse rx='4' ry='7' transform='rotate(144) translate(0 -5)'/%3E%3Cellipse rx='4' ry='7' transform='rotate(216) translate(0 -5)'/%3E%3Cellipse rx='4' ry='7' transform='rotate(288) translate(0 -5)'/%3E%3C/g%3E%3Ccircle r='3' fill='%23e2ae3a'/%3E%3C/g%3E%3Cpath d='M16 20v9' stroke='%235d7a4b' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" />
+<style>
+:root {
+  --paper: #eee6d7;
+  --card: #faf6ee;
+  --ink: #2a241f;
+  --dim: #6b6157;
+  --faint: #a3998b;
+  --line: rgba(42, 36, 31, 0.13);
+  --line2: rgba(42, 36, 31, 0.27);
+  --seal: #9b2c2c;
+  --tape: rgba(222, 206, 166, 0.72);
+  --btn: #2a241f;
+  --btn-ink: #faf6ee;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 12px 26px -16px rgba(70, 45, 20, 0.45), 0 2px 6px -2px rgba(70, 45, 20, 0.16);
+  --disp: 'Cormorant Garamond', 'Gowun Batang', serif;
+  --serif: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', serif;
+  --hand: 'Nanum Pen Script', 'Gowun Batang', cursive;
+  --type: 'Courier Prime', 'Gowun Batang', ui-monospace, monospace;
+  color-scheme: light;
+}
+body.night {
+  --paper: #0a0f0d;
+  --card: rgba(214, 238, 226, 0.045);
+  --ink: #e8efe9;
+  --dim: #a2b3a9;
+  --faint: #66776e;
+  --line: rgba(214, 238, 226, 0.12);
+  --line2: rgba(214, 238, 226, 0.25);
+  --seal: #e6a194;
+  --tape: rgba(214, 238, 226, 0.09);
+  --btn: #e8efe9;
+  --btn-ink: #0a0f0d;
+  --shadow: 0 0 0 1px rgba(214, 238, 226, 0.08) inset, 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--ink);
+  font: 400 16px/1.8 var(--serif); -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  transition: background-color 0.6s, color 0.6s;
+}
+body.day {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(1400px 800px at 50% -10%, rgba(255, 252, 244, 0.7), transparent 60%);
+}
+body.night {
+  background-image:
+    radial-gradient(1200px 700px at 50% -12%, rgba(120, 180, 145, 0.16), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(214, 238, 226, 0.035) 0 1px, transparent 1px 150px),
+    repeating-linear-gradient(0deg, rgba(214, 238, 226, 0.035) 0 1px, transparent 1px 150px);
+}
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+a { color: inherit; }
+#pollen { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* ---------- 상단 ---------- */
+.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 12px max(18px, env(safe-area-inset-left)) 12px max(18px, env(safe-area-inset-right)); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.brand { font: italic 600 23px/1 var(--disp); letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; }
+.brand small { font: 400 10px/1 var(--type); letter-spacing: 0.18em; color: var(--faint); margin-left: 8px; font-style: normal; }
+.top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; margin-left: auto; }
+.tbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 999px; font: 400 12.5px/1 var(--serif); white-space: nowrap; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.tbtn:hover { border-color: var(--ink); }
+.tbtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.tbtn.solid { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.tbtn:disabled { opacity: 0.45; cursor: progress; }
+@media (max-width: 640px) { .tbtn .lb { display: none; } .tbtn { padding: 0 10px; } .brand small { display: none; } }
+
+main { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-left)) 80px max(18px, env(safe-area-inset-right)); }
+
+/* ---------- 꽃 ---------- */
+.flower { display: block; width: 100%; height: auto; overflow: visible; }
+.flower .stem { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.flower .pt, .flower .bl, .flower .lf, .flower .cn { transform-box: fill-box; }
+.flower .pt { transform-origin: 50% 100%; }
+.flower .bl, .flower .cn { transform-origin: 50% 50%; }
+.flower .bl.hang { transform-origin: 50% 0%; }
+.flower .lf { transform-origin: 50% 50%; }
+.night .flower:not(.sketch) { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.18)); filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c) 60%, transparent)); }
+.chapter:not(.in) .flower .stem { stroke-dashoffset: 1; }
+.chapter:not(.in) .flower :is(.pt, .bl, .lf, .cn) { transform: scale(0); opacity: 0; }
+.chapter.in .flower .stem { animation: grow 0.9s ease-out both; animation-delay: var(--d, 0ms); }
+.chapter.in .flower .lf { animation: pop 0.6s ease-out both; animation-delay: calc(var(--d, 0ms) + 450ms + var(--i, 0) * 120ms); }
+.chapter.in .flower .pt { animation: unfurl 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; animation-delay: calc(var(--d, 0ms) + 650ms + var(--i, 0) * 42ms); }
+.chapter.in .flower .bl { animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; animation-delay: calc(var(--d, 0ms) + 650ms + var(--i, 0) * 38ms); }
+.chapter.in .flower .cn { animation: pop 0.5s ease-out both; animation-delay: calc(var(--d, 0ms) + 1050ms); }
+@keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes unfurl { from { transform: scale(0.05) rotate(-8deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- 처음 화면 ---------- */
+.home { display: grid; gap: 34px; padding-top: 34px; }
+@media (min-width: 900px) { .home { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 56px; padding-top: 64px; align-items: start; } }
+.kicker { margin: 0; font: 400 10.5px/1.5 var(--type); letter-spacing: 0.22em; color: var(--faint); text-transform: uppercase; }
+.logo { margin: 10px 0 0; font: italic 500 clamp(64px, 12vw, 118px)/0.86 var(--disp); letter-spacing: -0.01em; }
+.logo span { display: block; padding-left: 0.9em; font-style: normal; font-weight: 600; }
+.sub { margin: 18px 0 0; font: 700 19px/1.4 var(--serif); }
+.lede { margin: 12px 0 0; color: var(--dim); max-width: 32em; word-break: keep-all; }
+.lede b { color: var(--ink); font-weight: 700; }
+.hero-flowers { display: flex; align-items: flex-end; gap: 4px; margin-top: 22px; max-width: 440px; }
+.hero-flowers > div { flex: 1; }
+.hero-flowers > div:nth-child(2) { transform: translateY(-14px); }
+
+.card { position: relative; background: var(--card); box-shadow: var(--shadow); border-radius: 3px; }
+.night .card { border: 1px solid var(--line); backdrop-filter: blur(2px); }
+.tape { position: absolute; width: 84px; height: 22px; background: var(--tape); top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); pointer-events: none; }
+.night .tape { border: 1px solid var(--line); }
+.steps { padding: 30px 26px 26px; }
+.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 10px; padding: 16px 0; border-top: 1px dashed var(--line2); }
+.step:first-of-type { border-top: 0; padding-top: 0; }
+.step .no { font: italic 600 30px/1 var(--disp); color: var(--faint); }
+.step[data-state="done"] .no { color: var(--seal); }
+.step h2 { margin: 0; font: 700 17px/1.4 var(--serif); }
+.step p { margin: 4px 0 0; color: var(--dim); font-size: 14.5px; word-break: keep-all; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.acts { margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line2); border-radius: 2px; font: 700 14.5px/1 var(--serif); transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.btn:hover { border-color: var(--ink); }
+.btn.solid { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.btn.solid:hover { background: var(--seal); border-color: var(--seal); color: #fff; }
+.link { color: var(--dim); font-size: 13.5px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line2); }
+.link:hover { color: var(--ink); }
+.minor { margin-top: 10px; gap: 16px; }
+textarea.answer { display: block; width: 100%; margin-top: 12px; padding: 12px; min-height: 150px; border: 1px solid var(--line2); background: color-mix(in srgb, var(--card) 60%, transparent); font: 400 12.5px/1.65 var(--type); resize: vertical; outline: none; border-radius: 2px; }
+textarea.answer:focus { border-color: var(--seal); }
+.got { margin: 12px 0 0; font-size: 14px; color: var(--seal); }
+.got .link { margin-left: 10px; }
+.error { margin: 10px 0 0 !important; color: #b23a32 !important; font-size: 13.5px; }
+.night .error { color: #f0a59b !important; }
+.prompt { margin: 12px 0 0; padding: 14px; max-height: 360px; overflow: auto; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 60%, transparent); font: 400 12px/1.7 var(--type); color: var(--dim); white-space: pre-wrap; word-break: keep-all; }
+.go { width: 100%; margin-top: 22px; min-height: 54px; font-size: 16px; }
+.go:disabled { background: transparent; color: var(--faint); border-color: var(--line2); cursor: not-allowed; }
+.extras { margin-top: 14px; gap: 20px; }
+.foot { margin-top: 70px; text-align: center; font: 400 11px/1 var(--type); letter-spacing: 0.16em; color: var(--faint); }
+
+/* ---------- 결과 공통 ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 0 0; }
+.bar-id { margin-left: auto; font: 400 11px/1 var(--type); letter-spacing: 0.16em; color: var(--faint); }
+.cover { position: relative; display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 40px 0 10px; }
+.cover-flowers { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; opacity: 0.95; }
+.cover-flowers > div { width: clamp(90px, 16vw, 170px); }
+.cover-flowers > div:first-child { transform: rotate(-14deg) translate(-6%, 8%); }
+.cover-flowers > div:last-child { transform: rotate(14deg) translate(6%, 8%); }
+@media (max-width: 640px) { .cover-flowers { align-items: flex-start; top: 6px; } .cover-flowers > div { width: 58px; } }
+.cover .kicker { position: relative; }
+.cover h1 { position: relative; margin: 14px 0 0; font: 700 clamp(32px, 6.4vw, 60px)/1.2 var(--serif); letter-spacing: -0.01em; word-break: keep-all; }
+.cover h1 em { font: italic 500 0.8em/1 var(--disp); color: var(--seal); margin: 0 0.3em; }
+.cover .date { position: relative; margin: 12px 0 0; font: 400 12px/1.5 var(--type); letter-spacing: 0.14em; color: var(--dim); }
+.toc { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px; text-decoration: none; background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.toc a:hover { border-color: var(--ink); }
+.toc a i { font: italic 600 14px/1 var(--disp); color: var(--seal); margin-right: 6px; font-style: italic; }
+
+.chapter { padding: 64px 0 8px; scroll-margin-top: 64px; }
+.home.chapter { padding: 30px 0 0; }
+@media (min-width: 900px) { .home.chapter { padding-top: 64px; } }
+.cover.chapter { padding: 40px 0 10px; }
+.ch-head { display: grid; justify-items: center; text-align: center; margin-bottom: 30px; }
+.ch-no { font: italic 600 22px/1 var(--disp); color: var(--seal); }
+.ch-head h2 { margin: 6px 0 0; font: 700 clamp(24px, 4vw, 32px)/1.3 var(--serif); }
+.ch-head p { margin: 8px 0 0; max-width: 36em; color: var(--dim); font-size: 14.5px; word-break: keep-all; }
+.ch-head::after { content: '❦'; display: block; margin-top: 12px; color: var(--faint); font-size: 14px; }
+
+/* ---------- I. 표본첩 ---------- */
+.spread { display: grid; gap: 26px; }
+@media (min-width: 980px) { .spread { grid-template-columns: 1fr 1fr; gap: 0; } .spread .page:first-child { border-right: 1px solid var(--line); } }
+.page { padding: 28px 22px 26px; }
+.page-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.page-head h3 { margin: 0; font: 700 21px/1.3 var(--serif); }
+.page-head .kicker { flex: none; }
+.page-head .pno { margin-left: auto; font: italic 500 15px/1 var(--disp); color: var(--faint); }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.spec { position: relative; display: block; padding: 18px 10px 12px; text-align: center; background: var(--card); box-shadow: var(--shadow); border-radius: 2px; transition: transform 0.25s, box-shadow 0.25s; }
+.night .spec { border: 1px solid var(--line); }
+.spec:hover { transform: translateY(-3px); }
+.spec[aria-pressed="true"] { outline: 1.5px solid var(--seal); outline-offset: 3px; }
+.spec .tape { width: 54px; height: 16px; top: -7px; }
+.spec-fig { position: relative; display: block; width: 86%; margin: 0 auto; }
+.spec-fig::after { content: ''; position: absolute; inset: -6% -10%; background: var(--card); opacity: 0; pointer-events: none; border-radius: 2px; }
+.night .spec-fig::after { background: #dfe9e3; }
+.spec-label { display: grid; gap: 1px; margin-top: 6px; }
+.spec-label .no { font: 400 10px/1.4 var(--type); letter-spacing: 0.14em; color: var(--faint); }
+.spec-label b { font: 700 15.5px/1.35 var(--serif); word-break: keep-all; }
+.spec-label i { font: italic 500 13.5px/1.2 var(--disp); color: var(--dim); }
+.spec-label .meta { font: 400 10.5px/1.45 var(--type); color: var(--dim); word-break: keep-all; }
+.seal { position: absolute; right: -10px; top: -12px; display: grid; place-items: center; width: 50px; height: 50px; color: #f6e7e0; font: 700 10.5px/1 var(--type); letter-spacing: 0.08em; transform: rotate(-12deg); }
+.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.seal span { position: relative; }
+.night .seal { color: #3a1612; }
+.note { margin-top: 22px; padding: 18px 18px 16px; border-left: 3px solid var(--seal); background: color-mix(in srgb, var(--card) 70%, transparent); min-height: 120px; }
+.note-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 700 15.5px/1.4 var(--serif); }
+.note-head small { font: 400 11px/1 var(--type); letter-spacing: 0.12em; color: var(--faint); }
+.note p { margin: 8px 0 0; color: var(--dim); font-size: 15px; word-break: keep-all; }
+.note .best-why { color: var(--seal); font-size: 14px; }
+.empty-page { margin-top: 30px; color: var(--faint); text-align: center; }
+@media (max-width: 520px) { .page { padding: 22px 4px 20px; } .specs { gap: 10px; } .spec { padding: 14px 6px 10px; } .spec-label b { font-size: 14px; } .spec-label .meta { display: none; } .seal { width: 40px; height: 40px; right: -6px; top: -10px; font-size: 9px; } }
+
+/* 압착·도장·타자 연출 (낮) */
+.chapter:not(.in) .spec-label > * { clip-path: inset(0 100% 0 0); }
+.chapter.in .spec-label > * { animation: type 0.8s steps(16) both; animation-delay: calc(var(--d, 0ms) + 1500ms); }
+.day .chapter.in .spec-fig .flower { animation: press 1.1s ease-in-out both; animation-delay: calc(var(--d, 0ms) + 1650ms); }
+.day .chapter.in .spec-fig::after { animation: cover 1.1s ease-in-out both; animation-delay: calc(var(--d, 0ms) + 1550ms); }
+.chapter:not(.in) .seal { opacity: 0; transform: rotate(-12deg) scale(1.8); }
+.chapter.in .seal { animation: stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--d, 0ms) + 2600ms); }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -0.5em 0 0); } }
+@keyframes press { 0% { filter: drop-shadow(0 12px 9px rgba(70, 45, 20, 0.26)); transform: translateY(-4px) scale(1.03); } 55% { transform: scale(0.97); filter: drop-shadow(0 2px 2px rgba(70, 45, 20, 0.2)); } 100% { transform: none; filter: drop-shadow(0 1px 1px rgba(70, 45, 20, 0.22)) saturate(0.86); } }
+.day .flower { filter: drop-shadow(0 1px 1px rgba(70, 45, 20, 0.22)) saturate(0.86); }
+.day .flower.sketch { filter: none; }
+@keyframes cover { 0% { opacity: 0; transform: translateY(-14px); } 35%, 55% { opacity: 0.92; transform: none; } 100% { opacity: 0; transform: translateY(6px); } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(1.8); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
+
+/* ---------- II. 네 개의 시선 ---------- */
+.gaze-grid { display: grid; gap: 14px; }
+.gaze-col-head, .gaze-row-head { font: 400 11px/1.4 var(--type); letter-spacing: 0.12em; color: var(--faint); text-align: center; }
+.gaze-col-head b, .gaze-row-head b { display: block; font: 700 15px/1.4 var(--serif); letter-spacing: 0; color: var(--ink); }
+@media (min-width: 860px) {
+  .gaze-grid { grid-template-columns: 90px 1fr 1fr; align-items: stretch; }
+  .gaze-row-head { align-self: center; }
+}
+@media (max-width: 859px) { .gaze-col-head, .gaze-grid > .corner { display: none; } .gaze-row-head { text-align: left; margin-top: 18px; } }
+.gaze { position: relative; perspective: 1600px; cursor: pointer; outline: none; }
+.gaze:focus-visible .face { outline: 2px solid var(--seal); outline-offset: 3px; }
+.gaze-inner { display: grid; height: 100%; transition: transform 0.85s cubic-bezier(0.3, 0.7, 0.2, 1); transform-style: preserve-3d; }
+.gaze[aria-pressed="true"] .gaze-inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; background: var(--card); box-shadow: var(--shadow); border-radius: 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.night .face { border: 1px solid var(--line); background: #111915; }
+.back { transform: rotateY(180deg); }
+.g-head { display: flex; align-items: center; gap: 8px; font: 400 11px/1.4 var(--type); letter-spacing: 0.12em; color: var(--faint); }
+.g-head b { font: 700 14px/1.4 var(--serif); letter-spacing: 0; color: var(--ink); }
+.g-body { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
+.frame { position: relative; display: grid; place-items: center; aspect-ratio: 0.82; padding: 10px 12px 4px; }
+.frame.mirror { border: 1.5px solid var(--line2); border-radius: 50% / 42%; background: radial-gradient(ellipse at 35% 25%, rgba(255, 255, 255, 0.45), transparent 60%); }
+.night .frame.mirror { background: radial-gradient(ellipse at 35% 25%, rgba(214, 238, 226, 0.08), transparent 60%); }
+.frame.window { border: 1.5px solid var(--line2); border-radius: 46% 46% 2px 2px / 30% 30% 2px 2px; background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 46% / 100% 1px no-repeat; }
+.frame .flower { width: 100%; }
+.empty-spec { display: grid; place-items: center; width: 100%; aspect-ratio: 0.8; border: 1.5px dashed var(--line2); font: 400 10px/1.5 var(--type); color: var(--faint); text-align: center; padding: 6px; letter-spacing: 0.06em; }
+.empty-spec b { display: block; margin-top: 4px; font: 400 24px/1.1 var(--hand); color: var(--ink); letter-spacing: 0; }
+.g-quote { margin: 0; font: 400 clamp(23px, 2.6vw, 27px)/1.28 var(--hand); word-break: keep-all; }
+.chapter:not(.in) .g-quote { clip-path: inset(0 100% 0 0); }
+.chapter.in .g-quote { animation: write 1.8s cubic-bezier(0.4, 0, 0.6, 1) both; animation-delay: calc(var(--d, 0ms) + 300ms); }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.g-type { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 3px 9px; border: 1px solid var(--line2); border-radius: 999px; font: 400 11.5px/1.4 var(--serif); color: var(--dim); }
+.g-type i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.g-type[data-t="named"] i { background: var(--seal); }
+.g-type[data-t="hint"] i { background: transparent; border: 1.5px solid var(--seal); }
+.g-type[data-t="object"] i { border-radius: 1px; background: var(--dim); }
+.g-hint { margin-top: auto; align-self: flex-end; font: 400 11px/1 var(--type); letter-spacing: 0.08em; color: var(--faint); }
+.g-real { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line2); }
+.g-real .mini { width: 46px; flex: none; }
+.g-real span { font: 400 11px/1.4 var(--type); letter-spacing: 0.1em; color: var(--faint); }
+.g-real b { display: block; font: 700 16px/1.35 var(--serif); letter-spacing: 0; color: var(--ink); }
+.g-analysis { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--dim); word-break: keep-all; }
+@media (max-width: 520px) { .g-body { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; } }
+
+/* ---------- III. 세 개의 시선 ---------- */
+.trios { display: grid; gap: 22px; }
+@media (min-width: 980px) { .trios { grid-template-columns: 1fr 1fr; } }
+.trio { padding: 24px 20px 22px; }
+.trio h3 { margin: 0; text-align: center; font: 700 18px/1.4 var(--serif); }
+.trio-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; padding-top: 30px; }
+.threads { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 44px; overflow: visible; }
+.threads path { fill: none; stroke-linecap: round; }
+.chapter:not(.in) .threads path { stroke-dashoffset: 1; }
+.chapter.in .threads path.knot { animation: grow 1.2s ease-out both 1.6s; }
+.t-item { margin: 0; display: grid; justify-items: center; text-align: center; }
+.t-item .mini { width: 78%; max-width: 110px; }
+.t-item small { display: block; margin-top: 4px; font: 400 10.5px/1.4 var(--type); letter-spacing: 0.08em; color: var(--faint); }
+.t-item b { display: block; font: 700 14.5px/1.35 var(--serif); word-break: keep-all; }
+.trio-sum { margin: 16px 0 0; text-align: center; font-size: 14.5px; word-break: keep-all; }
+.trio-sum em { font-style: normal; color: var(--seal); font-weight: 700; }
+.diff { margin: 14px 0 0; padding: 12px 16px; border-left: 3px solid var(--line2); color: var(--dim); font-size: 14.5px; word-break: keep-all; }
+.seasons { display: grid; gap: 18px; align-items: center; margin-top: 26px; padding: 22px 20px; }
+@media (min-width: 760px) { .seasons { grid-template-columns: 300px 1fr; } }
+.seasons svg { width: 100%; max-width: 300px; margin: 0 auto; display: block; }
+.seasons h3 { margin: 0; font: 700 18px/1.4 var(--serif); }
+.seasons p { margin: 8px 0 0; color: var(--dim); font-size: 14.5px; word-break: keep-all; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font: 400 12px/1.5 var(--type); color: var(--dim); }
+.legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; border: 1.5px solid var(--ink); vertical-align: -1px; }
+.legend span + span::before { background: var(--ink); }
+.chapter:not(.in) .s-dot { opacity: 0; transform: scale(0); }
+.chapter.in .s-dot { animation: pop 0.5s ease-out both; animation-delay: calc(400ms + var(--i, 0) * 90ms); }
+.s-dot { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- IV. 꽃다발 ---------- */
+.bouquet { display: grid; gap: 20px; align-items: center; padding: 26px 22px; }
+@media (min-width: 900px) { .bouquet { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding: 30px 40px; } }
+.bq-art { max-width: 520px; width: 100%; margin: 0 auto; }
+.bq-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chapter:not(.in) .bq-wrap { transform: translateY(40px); opacity: 0; }
+.chapter.in .bq-wrap { animation: rise 0.9s ease-out both 200ms; }
+.chapter:not(.in) .bq-bow { transform: scale(0); opacity: 0; }
+.chapter.in .bq-bow { animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both 2300ms; }
+.bq-wrap, .bq-bow { transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.bq-text .kicker { margin-bottom: 6px; }
+.bq-text h3 { margin: 0; font: 700 clamp(24px, 3.6vw, 32px)/1.3 var(--serif); word-break: keep-all; }
+.bq-text p { margin: 12px 0 0; color: var(--dim); word-break: keep-all; }
+.ribbons { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font: 400 12px/1.5 var(--type); color: var(--dim); }
+.ribbons span::before { content: ''; display: inline-block; width: 22px; height: 8px; margin-right: 7px; border-radius: 2px; background: var(--r); vertical-align: 0; }
+.bq-list { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.bq-list li { padding: 3px 10px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px; }
+
+.toast { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 32px); padding: 11px 18px; background: var(--btn); color: var(--btn-ink); border-radius: 2px; font: 400 14px/1.5 var(--serif); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body class="day">
+<canvas id="pollen" aria-hidden="true" hidden></canvas>
+<header class="top">
+  <a class="brand" href="#" id="brand">Flora File<small>FLORA FILE · 두 사람의 꽃 표본첩</small></a>
+  <div class="top-actions">
+    <button class="tbtn" id="rebloom" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" /></svg><span class="lb">다시 피우기</span></button>
+    <button class="tbtn" id="mode" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="modeIcon" d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z" /></svg><span class="lb" id="modeLabel">밤의 온실</span></button>
+    <button class="tbtn" id="savePng" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5" /><path d="M2 11l3.5-3.5 3 3 2-2L14 12" /></svg><span class="lb">이미지 저장</span></button>
+    <button class="tbtn solid" id="saveHtml" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M3 13.5h10" /></svg><span class="lb">HTML 저장</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="home chapter in" id="home">
+    <div>
+      <p class="kicker">FLORA FILE / HERBARIUM OF TWO</p>
+      <h1 class="logo" aria-label="Flora File">Flora<span>File</span></h1>
+      <p class="sub">두 사람의 꽃 표본첩</p>
+      <p class="lede">AI가 두 사람에게 어울리는 꽃을 세 송이씩 고르고, 두 사람이 <b>자신과 서로를 무슨 꽃으로 보는지</b> 한마디로 남깁니다. 답을 붙여넣으면 꽃이 피어나 종이에 눌리고, 한 권의 표본첩이 됩니다.</p>
+      <div class="hero-flowers" id="heroFlowers" aria-hidden="true"></div>
+    </div>
+
+    <div class="card steps">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="step" id="stepCopy" data-state="todo">
+        <span class="no">01</span>
+        <div>
+          <h2>OOC 보내기</h2>
+          <p>OOC를 복사해 롤플레이 채팅에 보내 주세요. 답은 정해진 양식으로 와요.</p>
+          <div class="row acts">
+            <button class="btn solid" id="copyOoc" type="button">OOC 복사</button>
+            <button class="link" id="peek" type="button" aria-expanded="false">OOC 내용 보기</button>
+          </div>
+          <pre class="prompt" id="prompt" hidden></pre>
+        </div>
+      </div>
+      <div class="step" id="stepPaste" data-state="todo">
+        <span class="no">02</span>
+        <div>
+          <h2>답 붙여넣기</h2>
+          <p>AI가 보낸 답을 통째로 복사해 붙여넣어 주세요.</p>
+          <div class="row acts">
+            <button class="btn" id="paste" type="button">답 붙여넣기</button>
+            <button class="link" id="manual" type="button">직접 붙여넣기</button>
+          </div>
+          <textarea class="answer" id="answer" spellcheck="false" aria-label="AI 답 직접 입력" placeholder="대상: … / …&#10;캐릭터 꽃 1 [꽃: …] [색: #……] [모양: …] …" hidden></textarea>
+          <p class="got" id="got" hidden></p>
+          <p class="error" id="err" role="alert" hidden></p>
+        </div>
+      </div>
+      <button class="btn solid go" id="go" type="button" disabled>표본 만들기</button>
+      <div class="row extras">
+        <button class="link" id="sample" type="button">예시로 보기</button>
+        <button class="link" id="resume" type="button" hidden>지난 표본 다시 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <nav class="bar">
+      <button class="link" id="back" type="button">← 처음으로</button>
+      <a class="link" id="origin" href="#" target="_blank" rel="noopener" hidden>FLORA FILE에서 만들기 ↗</a>
+      <span class="bar-id" id="barId"></span>
+    </nav>
+    <header class="cover chapter" id="cover"></header>
+    <section class="chapter" id="ch1"></section>
+    <section class="chapter" id="ch2"></section>
+    <section class="chapter" id="ch3"></section>
+    <section class="chapter" id="ch4"></section>
+  </section>
+  <p class="foot">FLORA FILE · @gimyunseul92364</p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script id="ff-main">
+(() => {
+'use strict';
+
+/* 저장 기능용: 아무것도 바뀌기 전의 페이지 원본 */
+const PRISTINE = '<!doctype html>\n' + document.documentElement.outerHTML;
+
+const $ = (id) => document.getElementById(id);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STORE_KEY = 'flora-file:last';
+const MODE_KEY = 'flora-file:mode';
+
+/* ================================================================
+ * OOC (원문 규칙을 약 1,100자로 압축 + 3번 꽃다발·차이 + [출력] 양식)
+ * ================================================================ */
+const PROMPT = `[OOC: 롤플 중단. AI가 분석해 답한다(2번 한마디만 인물 말투).
+1. AI의 선정
+{{char}}와 {{user}}에게 어울리는 실재하는 꽃 3종씩과 이유, 그중 BEST 하나.
+- 성격 하나를 꽃말 하나로 잇지 말고 외형·분위기·말투·습관·배경·겉과 속의 차이·관계 속 모습을 함께 본다.
+- 꽃말은 근거 중 하나일 뿐. 색감·생김새·질감·향·피는 계절과 방식·자라는 환경·시드는 모습에서 인물과 맞닿는 점을 찾는다.
+- 장르 관습적 대응 금지. 흔한 꽃도 근거가 맞으면 되고 특이함이 목표는 아니다.
+- 3종은 서로 다른 면을 비춘다.
+2. 캐릭터의 인식: 시선 1~4마다 한마디와 분석.
+- 한마디: 인물이 실제 할 법한 짧은 대답. 말투·어휘·길이·태도와 답하는 방식(꽃 이름, 색·모양 묘사, 회피, 다른 식물·사물)은 설정과 이전 기록대로. 넷의 톤·구조가 반복되지 않게.
+- 분석: 한마디 뒤의 지식수준·자기인식·상대에 대한 인식과 감정. 자기인식은 AI 분석과 달라도 되고, 설정상 인물이 모르거나 부정하거나 감추는 면도 짚는다.
+- 꽃은 서로, AI 선정과 겹쳐도 된다. 꽃 지식은 설정대로(모르는 인물에게 전문 지식 금지). 한마디에 꽃이 안 드러나도 실제 꽃은 적는다.
+3. 꽃다발과 차이: 1·2번 꽃으로 두 사람의 꽃다발을 엮고(리본은 각자의 색, 해설 2~3문장), 인물마다 BEST·자기 시선·상대 시선이 겹치고 어긋나는 곳을 한두 문장으로.
+[출력] 코드블록 하나, 이름표 그대로 한 항목 한 줄, 표 금지, 색은 #RRGGBB.
+대상: {{char}} / {{user}}
+캐릭터 꽃 1 [꽃: 한글(영문)] [색:] [모양:] [계절:] [꽃말:] (이유:)
+캐릭터 꽃 2·3, 유저 꽃 1~3 같은 형식
+캐릭터 BEST: 번호 · 이유
+유저 BEST: 번호 · 이유
+시선 1 캐릭터→자신 [한마디: "~"] [실제 꽃: 이름 또는 '사물: 이름'] [색:] [모양:] (분석:)
+시선 2 캐릭터→유저, 3 유저→자신, 4 유저→캐릭터 같은 형식
+꽃다발 [이름:] [꽃: 꽃, 꽃…] [리본: # / #] (해설:)
+차이 캐릭터:
+차이 유저:
+모양 목록: 홑꽃·겹꽃·국화형·종·나팔·백합형·난초형·송이·이삭·들꽃]`;
+
+const SAMPLE = `대상: 디셈버 / 니힐
+캐릭터 꽃 1 [꽃: 동백 (Camellia)] [색: #b3262e] [모양: 홑꽃] [계절: 겨울] [꽃말: 누구보다 그대를 사랑합니다] (이유: 한겨울에 피고, 질 때는 꽃잎이 흩어지지 않고 송이째 떨어진다. 감정을 조금씩 내보이지 않고 한 번에 전부를 걸어 버리는 방식과 닮았다. 두꺼운 잎의 윤기는 흐트러짐 없는 겉모습을, 그 아래 숨은 붉은 꽃은 쉽게 꺼내지 않는 속을 비춘다.)
+캐릭터 꽃 2 [꽃: 설강화 (Snowdrop)] [색: #eef1ec] [모양: 종 모양] [계절: 겨울] [꽃말: 희망, 위로] (이유: 눈이 다 녹기 전에 고개를 숙인 채 먼저 핀다. 차갑게 보이는 계절 속에서 가장 먼저 상대 쪽으로 기우는 모습이고, 꽃이 늘 아래를 향하는 것은 마음을 정면으로 드러내지 않는 습관과 맞닿는다.)
+캐릭터 꽃 3 [꽃: 엉겅퀴 (Thistle)] [색: #8a5aa8] [모양: 국화형] [계절: 여름] [꽃말: 독립, 엄격] (이유: 손을 대기 전에 가시부터 내미는 방어적인 태도. 그러나 꽃 자체는 부드러운 실 같은 털로 이루어져 있어, 경계를 넘은 사람만 아는 연한 속을 품고 있다.)
+캐릭터 BEST: 1 · 송이째 떨어지는 방식까지 디셈버와 가장 닮았다
+유저 꽃 1 [꽃: 물망초 (Forget-me-not)] [색: #7fa7e0] [모양: 작은 들꽃] [계절: 봄] [꽃말: 나를 잊지 마세요] (이유: 작고 흔해서 지나치기 쉽지만 한번 눈에 들어오면 계속 보이는 꽃. 존재를 크게 주장하지 않으면서도 오래 남는 인상과 닮았다. 물가에서 무리 지어 자라는 습성은 혼자 있어도 어딘가에 기대어 있는 모습을 비춘다.)
+유저 꽃 2 [꽃: 수국 (Hydrangea)] [색: #9fb6d9] [모양: 송이] [계절: 여름] [꽃말: 진심, 변덕] (이유: 흙의 성질에 따라 색이 바뀌는 꽃. 곁에 있는 사람과 환경에 따라 다른 얼굴을 보여 주는 면을 비춘다. 작은 꽃들이 모여 하나의 큰 송이가 되는 모습은 여러 갈래의 감정을 한 사람 안에 품고 있는 모습과 맞닿는다.)
+유저 꽃 3 [꽃: 달맞이꽃 (Evening Primrose)] [색: #f2dc6b] [모양: 홑꽃] [계절: 여름] [꽃말: 기다림, 말없는 사랑] (이유: 해가 진 뒤에야 피어 아침이면 오므라든다. 낮에는 드러내지 않던 마음이 아무도 보지 않는 시간에만 열리는 면을 비춘다.)
+유저 BEST: 1 · 작지만 오래 남는 인상이 니힐과 가장 닮았다
+시선 1 캐릭터→자신 [한마디: "꽃? 그런 건 어울리는 사람한테나 붙이는 거다."] [실제 꽃: 엉겅퀴] [색: #8a5aa8] [모양: 국화형] (분석: 디셈버는 자신을 꽃과 연결하는 것 자체를 거부한다. 꽃을 '어울리는 사람'의 것으로 밀어내는 말에는 자신은 부드러운 것과 거리가 멀다는 자기 인식이 깔려 있다. 그러나 가시로 먼저 경계하고 속은 연한 엉겅퀴가 실제 모습에 가깝고, 이 대답 자체가 엉겅퀴의 가시에 해당한다.)
+시선 2 캐릭터→유저 [한마디: "...작고 파란 거. 이름은 모르는데, 길가에 잔뜩 피어 있는 거."] [실제 꽃: 물망초] [색: #7fa7e0] [모양: 작은 들꽃] (분석: 이름은 모르지만 색과 크기, 피어 있던 장소까지 기억한다. 꽃에 대한 지식은 없어도 니힐과 관련된 것은 세부까지 붙잡아 두는 관찰이 드러난다. '잔뜩 피어 있는'이라는 표현에는 니힐이 어디에나 보인다는, 본인은 인정하지 않는 의식이 섞여 있다.)
+시선 3 유저→자신 [한마디: "나는 꽃보다는... 꽃 옆에 있는 잡초 쪽 아냐?"] [실제 꽃: 사물: 잡초] [색: #7d9a6a] [모양: 작은 들꽃] (분석: 니힐은 자신을 꽃이 아닌 잡초로 낮춘다. 농담처럼 말하지만 스스로를 주인공 자리에서 비켜 세우는 습관이 보인다. AI가 고른 물망초 역시 흔히 잡초 취급을 받는 들꽃이라, 본인의 자기 인식과 실제 모습이 생각보다 가깝다.)
+시선 4 유저→캐릭터 [한마디: "빨간 거. 동백? 그거 같아. 툭 떨어지는 거."] [실제 꽃: 동백] [색: #b3262e] [모양: 홑꽃] (분석: 니힐은 꽃 이름을 확신하지 못하면서도 '툭 떨어지는' 낙화 방식을 정확히 짚는다. 디셈버의 감정이 한 번에 전부 떨어지는 방식이라는 것을 이미 감각적으로 알고 있다는 뜻이고, AI의 BEST와도 일치한다.)
+꽃다발 [이름: 겨울에서 봄으로] [꽃: 동백, 설강화, 물망초, 달맞이꽃, 엉겅퀴] [리본: #b3262e / #7fa7e0] (해설: 겨울에 피는 디셈버의 꽃과 봄·여름에 피는 니힐의 꽃을 함께 묶었다. 계절이 겹치지 않는 꽃들이라 실제로는 한 다발로 만나기 어렵지만, 그래서 이 다발은 두 사람이 서로의 계절로 건너가는 순간을 붙잡아 둔다. 붉은 리본은 동백, 파란 리본은 물망초에서 가져왔다.)
+차이 캐릭터: AI와 니힐은 모두 디셈버를 동백으로 보지만, 디셈버 본인은 꽃이기를 거부하고 가시 돋친 엉겅퀴에 머문다. 남이 보는 붉은 속을 본인만 인정하지 않는다.
+차이 유저: 니힐은 자신을 잡초라 부르지만 디셈버는 이름도 모르는 그 작은 파란 꽃을 기억한다. 스스로 지운 존재감을 상대가 대신 붙잡고 있다.`;
+
+/* ================================================================
+ * 색
+ * ================================================================ */
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const hex = (a) => '#' + a.map((v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return hex(A.map((v, i) => v + (B[i] - v) * t)); };
+const NAMED = [
+  [/분홍|핑크|장미색|벚꽃/, '#f2a7bf'], [/빨강|빨간|붉|레드|진홍|와인|다홍/, '#c9343a'], [/주황|오렌지|살구|호박/, '#f0904a'],
+  [/노랑|노란|금빛|황금|레몬|겨자/, '#f0cf4a'], [/초록|녹색|연두|민트|올리브/, '#7fae74'], [/하늘|청록|시안|물빛/, '#86c3dd'],
+  [/파랑|파란|남색|군청|코발트/, '#6f8fd8'], [/보라|라벤더|라일락|자주|바이올렛/, '#9a7cc9'], [/흰|하양|하얀|백색|아이보리|크림/, '#f4f1ea'],
+  [/검정|검은|까만|흑/, '#3a3032'], [/회색|잿빛|은색|은빛/, '#b9b6b2'],
+];
+function parseColor(v) {
+  const s = String(v || '');
+  const m = s.match(/#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/i);
+  if (m) { let h = m[1]; if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return '#' + h.toLowerCase(); }
+  const hit = NAMED.find(([re]) => re.test(s));
+  return hit ? hit[1] : null;
+}
+
+/* ================================================================
+ * 꽃 이름 사전: 이름 → 그리는 방식 · 기본 색
+ * ================================================================ */
+const FLORA = [
+  ['겹벚꽃', 'double', { n: 7, tip: 'notch' }, '#f4b6c8'],
+  ['벚꽃|사쿠라|cherry', 'single', { n: 5, tip: 'notch', st: 1 }, '#f7c6d3'],
+  ['매화|매실꽃|plum', 'single', { n: 5, st: 1 }, '#f6d6dc'],
+  ['동백|camellia', 'single', { n: 6, st: 2 }, '#b3262e'],
+  ['코스모스|살살이|cosmos', 'single', { n: 8, tip: 'notch' }, '#e88cb5'],
+  ['양귀비|포피|poppy', 'single', { n: 4, dark: 1 }, '#d8362e'],
+  ['아네모네|anemone', 'single', { n: 6, dark: 1 }, '#c33a5a'],
+  ['클레마티스|으아리|clematis', 'single', { n: 6, tip: 'pointed', st: 1 }, '#8a6fc4'],
+  ['무궁화|히비스커스|부용|hibiscus', 'single', { n: 5, st: 2, dark: 1 }, '#d9779c'],
+  ['찔레|들장미|해당화|wild rose', 'single', { n: 5, st: 2 }, '#f3c9d0'],
+  ['사과꽃|배꽃|복사꽃|복숭아꽃|살구꽃|자두꽃|blossom', 'single', { n: 5, st: 1 }, '#f7e3e6'],
+  ['진달래|철쭉|영산홍|azalea', 'single', { n: 5, st: 2 }, '#e06aa0'],
+  ['도라지|bellflower', 'single', { n: 5, tip: 'pointed' }, '#7f6cc9'],
+  ['달맞이|월견|primrose|앵초', 'single', { n: 4, tip: 'notch', st: 1 }, '#f2dc6b'],
+  ['제라늄|팬지|비올라|봉선화|geranium|pansy', 'single', { n: 5 }, '#d9466a'],
+  ['장미|로즈|rose', 'rose', {}, '#c8323f'],
+  ['작약|모란|피오니|peony', 'double', { n: 9 }, '#f0a3b5'],
+  ['라넌큘러스|ranunculus', 'double', { n: 10, layers: 4 }, '#f39a6b'],
+  ['카네이션|패랭이|carnation', 'double', { n: 8, tip: 'frill' }, '#e0556c'],
+  ['리시안서스|꽃도라지|lisianthus', 'double', { n: 6 }, '#b49ad6'],
+  ['치자|gardenia', 'double', { n: 6, tip: 'pointed' }, '#f5f0e1'],
+  ['연꽃|수련|lotus|water lily', 'double', { n: 8, tip: 'pointed' }, '#f1b3c6'],
+  ['해바라기|sunflower', 'daisy', { n: 24, disc: 20, brown: 1, tip: 'pointed', W: 8 }, '#f2c230'],
+  ['국화|소국|chrysanthemum|mum', 'daisy', { n: 28, dense: 1, disc: 7 }, '#e9c46a'],
+  ['수레국화|cornflower', 'daisy', { n: 12, tip: 'frill', disc: 6, W: 9 }, '#4f72c9'],
+  ['데이지|마거리트|샤스타|구절초|카모마일|캐모마일|개망초|daisy|chamomile', 'daisy', { n: 20, disc: 11 }, '#f7f4ec'],
+  ['거베라|gerbera', 'daisy', { n: 22, disc: 13, dense: 1 }, '#ef7a5a'],
+  ['쑥부쟁이|과꽃|아스터|aster|벌개미취', 'daisy', { n: 22, disc: 8 }, '#a796d8'],
+  ['백일홍|지니아|zinnia|다알리아|달리아|dahlia', 'daisy', { n: 24, dense: 1, disc: 7, tip: 'round', W: 7 }, '#e8586b'],
+  ['금잔화|메리골드|마리골드|금송화|calendula|marigold', 'daisy', { n: 24, dense: 1, disc: 8 }, '#f29a2e'],
+  ['민들레|dandelion', 'daisy', { n: 34, dense: 1, disc: 4 }, '#f5c934'],
+  ['엉겅퀴|thistle', 'tuft', {}, '#8a5aa8'],
+  ['은방울|lily of the valley|스노드롭|설강화|snowdrop|블루벨|bluebell|초롱꽃|금낭화|프리틸라리아|은종', 'bell', {}, '#f2f1ea'],
+  ['튤립|tulip|크로커스|crocus|목련|magnolia', 'cup', {}, '#e24f5f'],
+  ['수선화|나르시스|daffodil|narcissus', 'daff', {}, '#f3d34a'],
+  ['칼라|카라|calla', 'calla', {}, '#f4f0e6'],
+  ['나팔꽃|메꽃|페튜니아|morning glory|petunia|능소화', 'trumpet', {}, '#6c7fd6'],
+  ['개나리|forsythia', 'wild', { n: 4, tip: 'pointed' }, '#f3cd3a'],
+  ['상사화|꽃무릇|석산|spider lily|리코리스|lycoris', 'spider', {}, '#d6303c'],
+  ['백합|나리|릴리|원추리|아마릴리스|알스트로메리아|lily|amaryllis', 'lily', {}, '#f6f1e7'],
+  ['호접란|난초|오키드|덴드로비움|심비디움|풍란|orchid|스위트피|sweet pea', 'orchid', {}, '#e7b7d4'],
+  ['붓꽃|아이리스|꽃창포|창포|iris', 'iris', {}, '#6e5bb8'],
+  ['수국|불두화|산수국|아게라텀|hydrangea', 'cluster', {}, '#9fb6d9'],
+  ['라일락|정향|lilac', 'cone', {}, '#b79bd3'],
+  ['등나무|등꽃|아카시아|wisteria|acacia', 'hang', {}, '#a58bd1'],
+  ['라벤더|배초향|꽃향유|lavender', 'spike', {}, '#8f7cc8'],
+  ['금어초|글라디올러스|루피너스|루핀|델피니움|디기탈리스|폭스글러브|히아신스|프리지아|snapdragon|gladiolus|lupin|delphinium|foxglove|hyacinth|freesia', 'spike', { big: 1 }, '#d77fa5'],
+  ['안개꽃|gypsophila|baby', 'gyp', {}, '#f4f2ee'],
+  ['물망초|forget', 'wild', { n: 5 }, '#7fa7e0'],
+  ['제비꽃|오랑캐꽃|violet|냉이|별꽃|꽃마리|봄맞이|토끼풀|클로버|clover|들꽃|잡초|풀꽃', 'wild', { n: 5 }, '#8b6fd0'],
+].map(([k, kind, opt, color]) => ({ re: new RegExp(k, 'i'), kind, opt, color }));
+const SHAPES = [
+  [/겹/, 'double'], [/국화|데이지/, 'daisy'], [/종|컵/, 'bell'], [/나팔|깔때기/, 'trumpet'], [/백합/, 'lily'],
+  [/난초|난/, 'orchid'], [/송이|공 모양/, 'cluster'], [/이삭|총상/, 'spike'], [/들꽃|작은/, 'wild'], [/홑/, 'single'],
+];
+function form(name, en, shape) {
+  const key = `${name || ''} ${en || ''}`;
+  const hit = FLORA.find((f) => f.re.test(key));
+  if (hit) return { kind: hit.kind, opt: hit.opt, color: hit.color };
+  const sh = SHAPES.find(([re]) => re.test(shape || ''));
+  return { kind: sh ? sh[1] : 'single', opt: {}, color: null };
+}
+
+/* ================================================================
+ * 꽃 그리기 (SVG, 200 × 260, 꽃 중심 100,92)
+ * ================================================================ */
+const F = (n) => Math.round(n * 10) / 10;
+let UID = 0;
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashStr(s) { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return h >>> 0; }
+
+function petal(L, W, tip) {
+  switch (tip) {
+    case 'notch': return `M0 0C${F(W)} ${F(-L * 0.28)} ${F(W * 0.88)} ${F(-L * 0.98)} ${F(W * 0.24)} ${F(-L)}L0 ${F(-L * 0.86)}L${F(-W * 0.24)} ${F(-L)}C${F(-W * 0.88)} ${F(-L * 0.98)} ${F(-W)} ${F(-L * 0.28)} 0 0Z`;
+    case 'pointed': return `M0 0C${F(W * 0.9)} ${F(-L * 0.3)} ${F(W * 0.42)} ${F(-L * 0.86)} 0 ${F(-L)}C${F(-W * 0.42)} ${F(-L * 0.86)} ${F(-W * 0.9)} ${F(-L * 0.3)} 0 0Z`;
+    case 'narrow': return `M0 0C${F(W * 0.8)} ${F(-L * 0.2)} ${F(W * 0.7)} ${F(-L * 0.92)} 0 ${F(-L)}C${F(-W * 0.7)} ${F(-L * 0.92)} ${F(-W * 0.8)} ${F(-L * 0.2)} 0 0Z`;
+    case 'frill': {
+      let d = `M0 0C${F(W)} ${F(-L * 0.3)} ${F(W * 0.96)} ${F(-L * 0.78)} ${F(W * 0.82)} ${F(-L * 0.9)}`;
+      for (let i = 0; i <= 6; i++) d += `L${F(W * 0.82 - (W * 1.64 * i) / 6)} ${F(-L * (i % 2 ? 0.86 : 1))}`;
+      return d + `C${F(-W * 0.96)} ${F(-L * 0.78)} ${F(-W)} ${F(-L * 0.3)} 0 0Z`;
+    }
+    default: return `M0 0C${F(W * 1.05)} ${F(-L * 0.22)} ${F(W * 0.92)} ${F(-L)} 0 ${F(-L)}C${F(-W * 0.92)} ${F(-L)} ${F(-W * 1.05)} ${F(-L * 0.22)} 0 0Z`;
+  }
+}
+function ring(S, n, L, W, tip, rot, i0, fill) {
+  let s = '';
+  for (let k = 0; k < n; k++) {
+    const a = rot + (360 / n) * k + (S.rnd() - 0.5) * 7;
+    const l = L * (0.92 + S.rnd() * 0.16);
+    s += `<g transform="rotate(${F(a)})"><path class="pt" style="--i:${i0 + k}" d="${petal(l, W, tip)}" fill="${fill}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`;
+  }
+  return s;
+}
+function center(S, r, st, dark) {
+  const fill = S.sketch ? 'none' : dark ? '#2b2024' : S.gold;
+  let s = `<g class="cn"><circle r="${r}" fill="${fill}" stroke="${S.goldEdge}" stroke-width="0.8"/>`;
+  if (st === 1) for (let k = 0; k < 12; k++) { const a = (k * 30 * Math.PI) / 180; s += `<circle cx="${F(Math.cos(a) * (r + 3))}" cy="${F(Math.sin(a) * (r + 3))}" r="1.3" fill="${S.sketch ? 'none' : S.goldEdge}" stroke="${S.sketch ? S.edge : 'none'}" stroke-width="0.5"/>`; }
+  if (st === 2) for (let k = 0; k < 18; k++) { const a = ((k * 20 + S.rnd() * 8) * Math.PI) / 180, L = r + 6 + S.rnd() * 6; s += `<line x1="0" y1="0" x2="${F(Math.cos(a) * L)}" y2="${F(Math.sin(a) * L)}" stroke="${S.goldEdge}" stroke-width="0.7"/><circle cx="${F(Math.cos(a) * L)}" cy="${F(Math.sin(a) * L)}" r="1.5" fill="${S.sketch ? 'none' : S.gold}" stroke="${S.goldEdge}" stroke-width="0.4"/>`; }
+  return s + '</g>';
+}
+const bez2 = (p0, p1, p2, t) => [(1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]];
+const bez3 = (p0, p1, p2, p3, t) => [0, 1].map((k) => (1 - t) ** 3 * p0[k] + 3 * (1 - t) ** 2 * t * p1[k] + 3 * (1 - t) * t * t * p2[k] + t ** 3 * p3[k]);
+function bell(S, x, y, s, i) {
+  const p = `M${F(-7 * s)} ${F(6 * s)}C${F(-8 * s)} ${F(-2 * s)} ${F(8 * s)} ${F(-2 * s)} ${F(7 * s)} ${F(6 * s)}L${F(9 * s)} ${F(14 * s)}Q${F(6 * s)} ${F(11 * s)} ${F(4.5 * s)} ${F(15 * s)}Q${F(2 * s)} ${F(11 * s)} 0 ${F(15 * s)}Q${F(-2 * s)} ${F(11 * s)} ${F(-4.5 * s)} ${F(15 * s)}Q${F(-6 * s)} ${F(11 * s)} ${F(-9 * s)} ${F(14 * s)}Z`;
+  return `<g transform="translate(${F(x)} ${F(y)})"><line x1="0" y1="${F(-4 * s)}" x2="0" y2="${F(1 * s)}" stroke="${S.stem}" stroke-width="1"/><path class="bl hang" style="--i:${i}" d="${p}" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`;
+}
+function floret(S, x, y, sz, n, i, rot, tint) {
+  const fill = S.sketch ? 'none' : mix(S.c, '#ffffff', tint);
+  let s = `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(rot)})"><g class="bl" style="--i:${i}">`;
+  for (let k = 0; k < n; k++) s += `<path transform="rotate(${F((360 / n) * k)})" d="${petal(sz, sz * 0.62, 'round')}" fill="${fill}" stroke="${S.edge}" stroke-width="${S.sw * 0.8}"/>`;
+  return s + `<circle r="${F(sz * 0.22)}" fill="${S.sketch ? 'none' : S.gold}" stroke="${S.sketch ? S.edge : 'none'}" stroke-width="0.5"/></g></g>`;
+}
+const stemPath = (S, d, w = 2.2) => `<path class="stem" pathLength="1" d="${d}" fill="none" stroke="${S.stem}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+const KINDS = {
+  single(S, o) {
+    const n = o.n || 5, L = 44, W = L * (n <= 4 ? 0.7 : n <= 5 ? 0.58 : n <= 6 ? 0.5 : 0.36);
+    return { head: `<g transform="translate(100 92)">${ring(S, n, L, W, o.tip || 'round', S.rnd() * 360, 0, S.fill)}${center(S, o.st === 2 ? 7 : 6, o.st, o.dark)}</g>`, y: 100 };
+  },
+  double(S, o) {
+    const layers = o.layers || 3, n = o.n || 8;
+    let h = '<g transform="translate(100 90)">';
+    for (let l = 0; l < layers; l++) {
+      const L = 46 - l * (34 / layers), W = L * (o.tip === 'pointed' ? 0.42 : 0.6);
+      const fill = l === 0 || S.sketch ? S.fill : `url(#${S.uid}g)`;
+      h += ring(S, Math.max(5, n - l), L, W, o.tip || 'round', l * 23 + S.rnd() * 20, l * 10, fill);
+    }
+    return { head: h + center(S, 4, 0, 0) + '</g>', y: 104 };
+  },
+  rose(S) {
+    let h = `<g transform="translate(100 90)">${ring(S, 5, 44, 30, 'round', S.rnd() * 72, 0, S.fill)}`;
+    for (let k = 0; k < 8; k++) {
+      const L = 34 - k * 3.4, a = k * 137.5;
+      h += `<g transform="rotate(${F(a)})"><path class="pt" style="--i:${6 + k}" d="${petal(L, L * 0.78, 'round')}" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`;
+    }
+    h += `<path class="cn" d="M-4 1C-4 -4 4 -5 5 0C6 4 0 6 -2 3C-3 1 0 -1 1 1" fill="none" stroke="${S.edge}" stroke-width="1"/>`;
+    return { head: h + '</g>', y: 106 };
+  },
+  daisy(S, o) {
+    const n = o.n || 20, disc = o.disc || 11, L = o.brown ? 40 : 46, W = o.W || (o.dense ? 4.4 : 5.8);
+    let h = `<g transform="translate(100 92)">${ring(S, n, L, W, o.tip || 'narrow', S.rnd() * 30, 0, S.fill)}`;
+    if (o.dense) h += ring(S, n, L * 0.8, W, o.tip || 'narrow', 180 / n, n, S.fill);
+    const df = S.sketch ? 'none' : o.brown ? '#5b3b1f' : S.gold;
+    h += `<g class="cn"><circle r="${disc}" fill="${df}" stroke="${S.goldEdge}" stroke-width="0.8"/>`;
+    const seeds = Math.round(disc * 2.6);
+    for (let k = 1; k < seeds; k++) { const r = disc * 0.86 * Math.sqrt(k / seeds), a = k * 2.39996; h += `<circle cx="${F(Math.cos(a) * r)}" cy="${F(Math.sin(a) * r)}" r="0.9" fill="${S.sketch ? S.edge : o.brown ? '#2e1d0f' : S.goldEdge}"/>`; }
+    return { head: h + '</g></g>', y: 100 };
+  },
+  tuft(S) {
+    let h = '<g transform="translate(100 96)">';
+    for (let k = 0; k < 30; k++) {
+      const a = -72 + (144 * k) / 29 + (S.rnd() - 0.5) * 6, L = 30 + S.rnd() * 10;
+      h += `<g transform="rotate(${F(a)})"><path class="pt" style="--i:${k}" d="M0 0V${F(-L)}" stroke="${S.sketch ? S.edge : S.c}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    }
+    h += `<g class="cn"><path d="M-13 2C-14 14 -6 20 0 20C6 20 14 14 13 2C8 -2 -8 -2 -13 2Z" fill="${S.leaf}" stroke="${S.leafEdge}" stroke-width="0.8"/>`;
+    for (let k = 0; k < 7; k++) h += `<path d="M${-10 + k * 3.3} ${4 + (k % 2) * 5}l2 4l2 -4" fill="none" stroke="${S.leafEdge}" stroke-width="0.7"/>`;
+    return { head: h + '</g></g>', y: 116 };
+  },
+  bell(S) {
+    const a0 = [100, 104], a1 = [98, 52], a2 = [124, 46], a3 = [160, 62];
+    let h = stemPath(S, `M100 104Q98 52 124 46Q146 42 160 62`, 1.6);
+    const pts = [bez2(a0, a1, a2, 0.92), bez2(a2, [146, 42], a3, 0.25), bez2(a2, [146, 42], a3, 0.55), bez2(a2, [146, 42], a3, 0.85)];
+    pts.forEach((p, i) => { h += bell(S, p[0], p[1] + 6, 1.7 - i * 0.14, i); });
+    return { head: h, y: 104 };
+  },
+  cup(S) {
+    let h = '<g transform="translate(100 114)">';
+    [-17, 0, 17].forEach((a, k) => { h += `<g transform="rotate(${a})"><path class="pt" style="--i:${k}" d="${petal(54, 20, 'round')}" fill="${S.sketch ? 'none' : mix(S.c, '#22140e', 0.12)}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`; });
+    [-9, 9].forEach((a, k) => { h += `<g transform="rotate(${a})"><path class="pt" style="--i:${3 + k}" d="${petal(50, 22, 'round')}" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`; });
+    return { head: h + '</g>', y: 114 };
+  },
+  trumpet(S) {
+    const rim = S.sketch ? 'none' : mix(S.c, '#ffffff', 0.25);
+    let h = `<path class="pt" style="--i:0" d="M58 70Q86 92 95 122L105 122Q114 92 142 70Z" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/>`;
+    h += `<g class="bl" style="--i:2"><ellipse cx="100" cy="70" rx="43" ry="17" fill="${rim}" stroke="${S.edge}" stroke-width="${S.sw}"/>`;
+    for (let k = 0; k < 5; k++) { const a = (k * 72 - 90) * Math.PI / 180; h += `<line x1="100" y1="72" x2="${F(100 + Math.cos(a) * 40)}" y2="${F(71 + Math.sin(a) * 15)}" stroke="${S.sketch ? S.edge : mix(S.c, '#ffffff', 0.6)}" stroke-width="1.6" opacity="0.9"/>`; }
+    h += `<ellipse cx="100" cy="72" rx="9" ry="3.6" fill="${S.sketch ? 'none' : '#f4e6a6'}" stroke="${S.edge}" stroke-width="0.6"/></g>`;
+    return { head: h, y: 122 };
+  },
+  daff(S) {
+    const back = S.sketch ? 'none' : mix(S.c, '#ffffff', 0.35);
+    let h = `<g transform="translate(100 88)">${ring(S, 6, 40, 17, 'pointed', 0, 0, back)}`;
+    const cor = S.sketch ? 'none' : mix(S.c, '#e0702a', 0.5);
+    h += `<g class="bl" style="--i:7"><path d="M-12 2L-14 -14Q0 -20 14 -14L12 2Q0 6 -12 2Z" fill="${cor}" stroke="${S.edge}" stroke-width="${S.sw}"/><ellipse cx="0" cy="-14" rx="14" ry="5" fill="${S.sketch ? 'none' : mix(cor, '#ffffff', 0.25)}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`;
+    return { head: h + '</g>', y: 100 };
+  },
+  calla(S) {
+    let h = `<path class="pt" style="--i:0" d="M100 126C80 104 74 70 90 40C102 20 134 24 140 38C126 40 118 50 116 64C114 92 108 112 100 126Z" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/>`;
+    h += `<path class="pt" style="--i:1" d="M140 38C132 46 124 52 120 60" fill="none" stroke="${S.edge}" stroke-width="0.8"/>`;
+    h += `<path class="bl" style="--i:3" d="M106 108L110 58" stroke="${S.sketch ? S.edge : '#e8b93c'}" stroke-width="5.5" stroke-linecap="round"/>`;
+    return { head: h, y: 126 };
+  },
+  lily(S) {
+    let h = `<g transform="translate(100 88)">${ring(S, 6, 54, 15, 'pointed', 30, 0, S.fill)}`;
+    for (let k = 0; k < 6; k++) { const a = (k * 60 + 15 + S.rnd() * 20 - 90) * Math.PI / 180, L = 32 + S.rnd() * 8; h += `<g class="cn"><path d="M0 0Q${F(Math.cos(a) * L * 0.5 - 4)} ${F(Math.sin(a) * L * 0.5 - 6)} ${F(Math.cos(a) * L)} ${F(Math.sin(a) * L)}" fill="none" stroke="${S.sketch ? S.edge : '#c9b27a'}" stroke-width="0.9"/><ellipse cx="${F(Math.cos(a) * L)}" cy="${F(Math.sin(a) * L)}" rx="3.2" ry="1.5" fill="${S.sketch ? 'none' : '#a2461f'}" stroke="${S.sketch ? S.edge : 'none'}" stroke-width="0.5"/></g>`; }
+    return { head: h + '</g>', y: 98 };
+  },
+  spider(S) {
+    let h = `<g transform="translate(100 92)">${ring(S, 6, 40, 6, 'narrow', 0, 0, S.fill)}`;
+    for (let k = 0; k < 7; k++) { const a = (-150 + k * 20) * Math.PI / 180, L = 56 + S.rnd() * 10; h += `<g class="cn"><path d="M0 0Q${F(Math.cos(a) * L * 0.6)} ${F(Math.sin(a) * L * 0.6 - 14)} ${F(Math.cos(a) * L)} ${F(Math.sin(a) * L)}" fill="none" stroke="${S.sketch ? S.edge : mix(S.c, '#22140e', 0.2)}" stroke-width="1"/><circle cx="${F(Math.cos(a) * L)}" cy="${F(Math.sin(a) * L)}" r="1.6" fill="${S.sketch ? 'none' : '#e8b93c'}" stroke="${S.sketch ? S.edge : 'none'}" stroke-width="0.5"/></g>`; }
+    return { head: h + '</g>', y: 100 };
+  },
+  orchid(S) {
+    let h = '<g transform="translate(100 88)">';
+    [0, 128, 232].forEach((a, k) => { h += `<g transform="rotate(${a})"><path class="pt" style="--i:${k}" d="${petal(40, 14, 'pointed')}" fill="${S.sketch ? 'none' : mix(S.c, '#ffffff', 0.25)}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`; });
+    [72, 288].forEach((a, k) => { h += `<g transform="rotate(${a})"><path class="pt" style="--i:${3 + k}" d="${petal(40, 27, 'round')}" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`; });
+    h += `<path class="bl" style="--i:6" d="M-8 4C-18 10 -14 30 0 33C14 30 18 10 8 4C4 8 -4 8 -8 4Z" fill="${S.sketch ? 'none' : mix(S.c, '#5a1838', 0.45)}" stroke="${S.edge}" stroke-width="${S.sw}"/>`;
+    h += `<ellipse class="cn" cx="0" cy="0" rx="4" ry="6" fill="${S.sketch ? 'none' : '#fbf6ef'}" stroke="${S.edge}" stroke-width="0.6"/>`;
+    return { head: h + '</g>', y: 104 };
+  },
+  iris(S) {
+    let h = '<g transform="translate(100 96)">';
+    [120, 180, 240].forEach((a, k) => { h += `<g transform="rotate(${a})"><path class="pt" style="--i:${k}" d="${petal(44, 22, 'round')}" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/><path class="pt" style="--i:${k}" d="M0 -6V-22" stroke="${S.sketch ? S.edge : '#e6b53a'}" stroke-width="3" stroke-linecap="round"/></g>`; });
+    [0, 55, 305].forEach((a, k) => { h += `<g transform="rotate(${a})"><path class="pt" style="--i:${4 + k}" d="${petal(40, 15, 'round')}" fill="${S.sketch ? 'none' : mix(S.c, '#ffffff', 0.3)}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`; });
+    return { head: h + '</g>', y: 110 };
+  },
+  cluster(S) {
+    let h = '';
+    const n = 30;
+    for (let k = n - 1; k >= 0; k--) { const r = 38 * Math.sqrt((k + 0.5) / n), a = k * 2.39996; h += floret(S, 100 + Math.cos(a) * r, 84 + Math.sin(a) * r * 0.92, 9, 4, n - k, S.rnd() * 90, S.rnd() * 0.4); }
+    return { head: h, y: 118, leaf: 'big' };
+  },
+  cone(S) {
+    let h = '';
+    const n = 36;
+    for (let k = n - 1; k >= 0; k--) { const r = Math.sqrt((k + 0.5) / n), a = k * 2.39996; h += floret(S, 100 + Math.cos(a) * r * 24, 72 + Math.sin(a) * r * 46, 7, 4, n - k, S.rnd() * 90, S.rnd() * 0.35); }
+    return { head: stemPath(S, 'M100 120L100 30', 2) + h, y: 118 };
+  },
+  spike(S, o) {
+    let h = stemPath(S, 'M100 120L100 26', 1.8);
+    for (let k = 0; k < 14; k++) {
+      const y = 112 - k * 6.4, s = 1 - k * 0.045, side = k % 2 ? -1 : 1;
+      if (o.big) h += `<g transform="translate(${F(100 + side * 4)} ${F(y)}) rotate(${side * 62})">${bell(S, 0, 0, s * 1.05, k).replace(/^<g transform="translate\(0 0\)">/, '<g>')}</g>`;
+      else h += `<g transform="translate(${F(100 + side * 2.5)} ${F(y)}) rotate(${side * 38})"><path class="pt" style="--i:${k}" d="${petal(11 * s, 7 * s, 'round')}" fill="${S.fill}" stroke="${S.edge}" stroke-width="${S.sw}"/></g>`;
+    }
+    return { head: h, y: 120, leaf: 'grass' };
+  },
+  hang(S) {
+    let h = stemPath(S, 'M100 120Q96 52 122 34', 1.8);
+    for (let k = 0; k < 16; k++) {
+      const y = 42 + k * 7.2, x = 122 + Math.sin(k * 0.55) * 3 + k * 0.5, s = 1 - k * 0.04;
+      h += `<g transform="translate(${F(x)} ${F(y)})"><g class="bl hang" style="--i:${k}">`;
+      [-50, 50, 180].forEach((a) => { h += `<path transform="rotate(${a})" d="${petal(8 * s, 6.5 * s, 'round')}" fill="${S.sketch ? 'none' : mix(S.c, '#ffffff', k * 0.025)}" stroke="${S.edge}" stroke-width="${S.sw * 0.8}"/>`; });
+      h += '</g></g>';
+    }
+    return { head: h, y: 120, noLeaf: 1 };
+  },
+  wild(S, o) {
+    const pts = [[78, 70], [102, 56], [124, 72], [88, 92], [114, 94], [68, 98], [134, 102]];
+    let h = '';
+    pts.forEach(([x, y], i) => { h += stemPath(S, `M100 124Q${F((100 + x) / 2 + (S.rnd() - 0.5) * 8)} ${F((124 + y) / 2 + 8)} ${x} ${y}`, 1.1); });
+    pts.forEach(([x, y], i) => { h += floret(S, x, y, o.n === 4 ? 10 : 9, o.n || 5, i * 2, S.rnd() * 72, 0.05 + S.rnd() * 0.15); });
+    return { head: h, y: 124, leaf: 'small' };
+  },
+  gyp(S) {
+    let h = '', dots = '', i = 0;
+    const grow = (x, y, a, len, depth) => {
+      const x2 = x + Math.sin(a) * len, y2 = y - Math.cos(a) * len;
+      h += stemPath(S, `M${F(x)} ${F(y)}L${F(x2)} ${F(y2)}`, 0.9);
+      if (depth === 0) { dots += `<circle class="bl" style="--i:${i++}" cx="${F(x2)}" cy="${F(y2)}" r="${F(3 + S.rnd() * 1.2)}" fill="${S.sketch ? 'none' : S.c}" stroke="${S.sketch ? S.edge : mix(S.c, '#8a8478', 0.5)}" stroke-width="0.5"/>`; return; }
+      const k = 2 + (S.rnd() < 0.5 ? 1 : 0);
+      for (let j = 0; j < k; j++) grow(x2, y2, a + (j - (k - 1) / 2) * 0.55 + (S.rnd() - 0.5) * 0.3, len * 0.68, depth - 1);
+    };
+    grow(100, 124, 0, 30, 3);
+    return { head: h + dots, y: 124, noLeaf: 1 };
+  },
+};
+
+function drawFlower(f, o = {}) {
+  const uid = 'fl' + ++UID;
+  const sketch = !!o.sketch;
+  const c = f.color || '#c9343a';
+  const pencil = '#8d8478';
+  const S = {
+    uid, sketch, c, rnd: mulberry(f.seed || 1),
+    fill: sketch ? 'none' : `url(#${uid}g)`,
+    edge: sketch ? pencil : mix(c, '#22140e', 0.5),
+    sw: sketch ? 1.1 : 0.7,
+    leaf: sketch ? 'none' : '#7c9a64', leafEdge: sketch ? pencil : '#4f6b3f',
+    stem: sketch ? pencil : '#5d7a4b',
+    gold: mix('#e2ae3a', c, 0.12), goldEdge: sketch ? pencil : '#a9761d',
+  };
+  const dark = mix(c, '#22140e', 0.4), light = mix(c, '#ffffff', 0.45);
+  const defs = sketch ? '' : `<radialGradient id="${uid}g" cx="0.5" cy="1" r="1.1"><stop offset="0" stop-color="${dark}"/><stop offset="0.5" stop-color="${c}"/><stop offset="1" stop-color="${light}"/></radialGradient>`;
+  const out = (KINDS[f.kind] || KINDS.single)(S, f.opt || {});
+  const k = 1.16;
+  let body = '';
+  if (o.stem !== false) {
+    const y0 = F(92 + (out.y - 92) * k), b = [(S.rnd() - 0.5) * 14, (S.rnd() - 0.5) * 18, (S.rnd() - 0.5) * 16];
+    const p0 = [100, y0], p1 = [100 + b[0], y0 + 45], p2 = [100 + b[1], y0 + 95], p3 = [100 + b[2], 254];
+    body += stemPath(S, `M${p0[0]} ${p0[1]}C${F(p1[0])} ${p1[1]} ${F(p2[0])} ${p2[1]} ${F(p3[0])} ${p3[1]}`, 2.4);
+    if (!out.noLeaf) {
+      const dir = S.rnd() < 0.5 ? -1 : 1;
+      const spec = out.leaf === 'grass' ? [[0.35, dir, 46, 5], [0.62, -dir, 40, 5]] : out.leaf === 'big' ? [[0.22, dir, 40, 15], [0.45, -dir, 34, 13]] : out.leaf === 'small' ? [[0.5, dir, 22, 6]] : [[0.42, dir, 34, 10], [0.7, -dir, 28, 9]];
+      spec.forEach(([t, d, len, wid], i) => {
+        const [x, y] = bez3(p0, p1, p2, p3, t);
+        const ex = x + d * len, ey = y - len * (out.leaf === 'grass' ? 0.9 : 0.35);
+        body += `<path class="lf" style="--i:${i}" d="M${F(x)} ${F(y)}Q${F(x + d * len * 0.45)} ${F(y - wid * 1.3 - len * 0.1)} ${F(ex)} ${F(ey)}Q${F(x + d * len * 0.6)} ${F(y + wid * 0.5 - len * 0.1)} ${F(x)} ${F(y)}Z" fill="${S.leaf}" stroke="${S.leafEdge}" stroke-width="0.8"/>`;
+        body += `<path class="lf" style="--i:${i}" d="M${F(x)} ${F(y)}Q${F(x + d * len * 0.5)} ${F(y - len * 0.2)} ${F(ex)} ${F(ey)}" fill="none" stroke="${S.leafEdge}" stroke-width="0.6" opacity="0.6"/>`;
+      });
+    }
+  }
+  body += `<g transform="translate(100 92) scale(${k}) translate(-100 -92)">${out.head}</g>`;
+  return { defs, body };
+}
+function flowerSVG(f, o = {}) {
+  const d = drawFlower(f, o);
+  const cls = `flower${o.sketch ? ' sketch' : ''}${o.cls ? ' ' + o.cls : ''}`;
+  const vb = o.stem === false ? '12 6 176 176' : '0 0 200 260';
+  return `<svg class="${cls}" viewBox="${vb}" style="--c:${f.color};--d:${o.delay || 0}ms" aria-hidden="true" focusable="false"><defs>${d.defs}</defs>${d.body}</svg>`;
+}
+function specOf(name, en, color, shape, salt) {
+  const fm = form(name, en, shape);
+  return { name, en, color: color || fm.color || hslHex(hashStr(name) % 360, 0.6, 0.62), kind: fm.kind, opt: fm.opt, seed: hashStr(`${name}|${salt || ''}`) };
+}
+function hslHex(h, s, l) {
+  const c = s * (1 - Math.abs(2 * l - 1)), x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return hex([r, g, b].map((v) => (v + l - c / 2) * 255));
+}
+
+/* ================================================================
+ * 답 해석
+ * ================================================================ */
+const LABEL_RE = /[\[(（]\s*(실제\s*꽃|꽃말|꽃|색|모양|계절|이유|한마디|분석|이름|리본|해설|설명)\s*[:：]/g;
+const CLOSE = { '[': ']', '(': ')', '（': '）' };
+const unq = (s) => String(s || '').replace(/^[\s'‘’"“”「」『』]+|[\s'‘’"“”「」『』]+$/g, '').trim();
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const norm = (s) => String(s || '').replace(/\(.*?\)|（.*?）/g, '').replace(/[\s'"“”‘’.,!?…·~\-]/g, '').replace(/꽃$/, '').toLowerCase();
+function fields(rest) {
+  const hits = [...rest.matchAll(LABEL_RE)];
+  const out = {};
+  hits.forEach((h, i) => {
+    const end = i + 1 < hits.length ? hits[i + 1].index : rest.length;
+    let body = rest.slice(h.index + h[0].length, end).trim();
+    const cl = CLOSE[h[0][0]];
+    if (body.endsWith(cl) || (cl === '）' && body.endsWith(')'))) body = body.slice(0, -1).trim();
+    out[h[1].replace(/\s/g, '')] = body;
+  });
+  return out;
+}
+function splitName(raw) {
+  const s = unq(raw);
+  const m = s.match(/^(.*?)\s*[(（]([^)）]*)[)）]\s*$/);
+  return m ? { name: m[1].trim(), en: m[2].trim() } : { name: s, en: '' };
+}
+const SEASONS = ['봄', '여름', '가을', '겨울'];
+const seasonsOf = (s) => SEASONS.filter((x) => String(s || '').includes(x));
+
+function parseFlora(text) {
+  const src = String(text || '');
+  if (/\[출력\]/.test(src) && /롤플\s*중단|선정 기준|모양 목록\s*[:：]\s*홑꽃/.test(src)) return { error: '이건 OOC 질문이에요. 채팅에서 AI가 보낸 답을 붙여넣어 주세요.' };
+  const lines = src.split(/\r?\n/).map((l) => l.trim().replace(/\*\*|__|`/g, '').replace(/^#{1,6}\s*/, '').replace(/^[-•*>]\s+/, '')).filter((l) => l && !/^[-=_*]{3,}$/.test(l));
+  const r = { npc: '', pc: '', flowers: { c: [], u: [] }, bestRaw: { c: '', u: '' }, gazes: {}, bouquet: null, diff: { c: '', u: '' } };
+  for (const l of lines) { const m = l.match(/^대상\s*[:：]\s*(.+)$/); if (m) { const p = m[1].split(/\s*[\/|｜,&→]\s*/); r.npc = unq(p[0]); r.pc = unq(p[1]); break; } }
+  const C = ['캐릭터', 'char', 'NPC', r.npc].filter(Boolean).map(reEsc).join('|');
+  const U = ['유저', 'user', 'PC', r.pc].filter(Boolean).map(reEsc).join('|');
+  const SIDE = `(${C}|${U})`;
+  const isU = (s) => new RegExp(`^(?:${U})$`, 'i').test(String(s).trim());
+  const FLOWER_RE = new RegExp(`^${SIDE}\\s*(?:의)?\\s*꽃\\s*0*(\\d)\\s*[:：.)]?\\s*(.*)$`, 'i');
+  const BEST_RE = new RegExp(`^${SIDE}\\s*(?:의)?\\s*BEST\\s*[:：]?\\s*(.*)$`, 'i');
+  const DIFF_RE = new RegExp(`^차이\\s*[:：]?\\s*${SIDE}\\s*[:：]\\s*(.*)$`, 'i');
+  const KEYS = ['cs', 'cu', 'us', 'uc'];
+  let cur = null, curKey = '';
+  for (const line of lines) {
+    if (/^대상\s*[:：]/.test(line) || /^모양\s*목록/.test(line)) { cur = null; continue; }
+    let m;
+    if ((m = line.match(FLOWER_RE))) {
+      const side = isU(m[1]) ? 'u' : 'c';
+      const f = fields(m[3]);
+      const nm = splitName(f.꽃 || m[3].split(/[\[(（]/)[0]);
+      if (!nm.name) { cur = null; continue; }
+      cur = { side, no: +m[2], name: nm.name, en: nm.en, colorRaw: f.색, shape: f.모양 || '', seasons: seasonsOf(f.계절), season: unq(f.계절 || ''), meaning: unq(f.꽃말 || ''), why: f.이유 || f.설명 || '' };
+      curKey = 'why';
+      r.flowers[side].push(cur);
+      continue;
+    }
+    if ((m = line.match(BEST_RE))) { r.bestRaw[isU(m[1]) ? 'u' : 'c'] = m[2]; cur = null; continue; }
+    if ((m = line.match(/^시선\s*0*(\d)\s*(.*)$/))) {
+      const n = +m[1];
+      const persp = m[2].split(/[\[(（]/)[0];
+      let key = KEYS[n - 1];
+      const pm = persp.match(/^(.*?)\s*(?:→|->|>|➝|⇒)\s*(.*)$/);
+      if (pm) {
+        const who = isU(pm[1]) ? 'u' : new RegExp(`^(?:${C})$`, 'i').test(pm[1].trim()) ? 'c' : null;
+        const self = /자신|자기|본인|스스로/.test(pm[2]);
+        if (who) key = who + (self ? 's' : who === 'c' ? 'u' : 'c');
+      }
+      if (!key) { cur = null; continue; }
+      const f = fields(m[2]);
+      const realRaw = unq(f.실제꽃 || '');
+      const om = realRaw.match(/^(사물|식물|물건|꽃 아님|꽃아님)\s*[:：]?\s*(.*)$/);
+      cur = { key, quote: unq(f.한마디 || ''), real: om ? '' : splitName(realRaw).name, realEn: om ? '' : splitName(realRaw).en, object: om ? (unq(om[2]) || om[1]) : '', colorRaw: f.색, shape: f.모양 || '', analysis: f.분석 || f.설명 || '' };
+      curKey = 'analysis';
+      r.gazes[key] = cur;
+      continue;
+    }
+    if ((m = line.match(/^꽃다발\s*[:：]?\s*(.*)$/))) {
+      const f = fields(m[1]);
+      cur = { name: unq(f.이름 || m[1].split(/[\[(（]/)[0]), flowers: String(f.꽃 || '').split(/\s*[,，、·/]\s*/).map((x) => splitName(x).name).filter(Boolean), ribbons: (String(f.리본 || '').match(/#[0-9a-f]{3,6}/gi) || []).map(parseColor).filter(Boolean), note: f.해설 || f.설명 || '' };
+      curKey = 'note';
+      r.bouquet = cur;
+      continue;
+    }
+    if ((m = line.match(DIFF_RE))) { const s = isU(m[1]) ? 'u' : 'c'; r.diff[s] = m[2]; cur = r.diff; curKey = s; continue; }
+    if (cur && curKey) cur[curKey] += (cur[curKey] ? ' ' : '') + line.replace(/^(이유|분석|해설)\s*[:：]\s*/, '');
+  }
+  const total = r.flowers.c.length + r.flowers.u.length + Object.keys(r.gazes).length;
+  if (!total) return { error: '꽃과 시선 항목을 찾지 못했어요. AI의 답을 통째로 복사해 주세요.' };
+
+  // 마무리: 색·모양·BEST·ID
+  for (const s of ['c', 'u']) {
+    r.flowers[s] = r.flowers[s].slice(0, 3).map((f, i) => {
+      const sp = specOf(f.name, f.en, parseColor(f.colorRaw), f.shape, s + i);
+      return { ...f, ...sp, why: f.why.replace(/\)\s*$/, '').trim() };
+    });
+    const raw = r.bestRaw[s];
+    let b = -1;
+    const nm = raw && raw.match(/\d/);
+    if (nm && +nm[0] >= 1 && +nm[0] <= r.flowers[s].length) b = +nm[0] - 1;
+    if (b < 0 && raw) b = r.flowers[s].findIndex((f) => norm(raw).includes(norm(f.name)));
+    r.best = r.best || {};
+    r.best[s] = r.flowers[s].length ? Math.max(0, b) : -1;
+    r.bestWhy = r.bestWhy || {};
+    r.bestWhy[s] = String(raw || '').replace(/^[^·:：]*[·:：]\s*/, '').replace(/^\s*(?:꽃\s*)?\d\s*/, '').trim();
+  }
+  for (const k of Object.keys(r.gazes)) {
+    const g = r.gazes[k];
+    if (g.real) Object.assign(g, { spec: specOf(g.real, g.realEn, parseColor(g.colorRaw) || findColor(r, g.real), g.shape, k) });
+  }
+  let h = 2166136261;
+  for (const ch of [r.npc, r.pc, ...r.flowers.c.map((f) => f.name), ...r.flowers.u.map((f) => f.name), ...Object.values(r.gazes).map((g) => g.quote)].join('|')) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  r.id = 'FF-' + (h >>> 0).toString(36).toUpperCase().padStart(7, '0').slice(-6);
+  return { result: r };
+}
+function findColor(r, name) {
+  const n = norm(name);
+  const hit = [...r.flowers.c, ...r.flowers.u].find((f) => norm(f.name) === n);
+  return hit ? hit.color : null;
+}
+
+/* ================================================================
+ * 결과 화면
+ * ================================================================ */
+const jong = (w) => { const ch = String(w || '').trim().slice(-1); const c = ch.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : false; };
+const jo = (w, a, b) => (jong(w) ? a : b);
+const fmtDate = (ms) => { const d = new Date(ms || Date.now()); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
+let current = null;
+
+const SEAL = (fill) => `<svg viewBox="0 0 50 50" aria-hidden="true"><path style="fill:${fill}" d="M25 2.5c3.4 0 4.6 2.4 7.6 3.2 3 .8 5.6-.4 7.7 1.8 2.2 2.2 1 4.7 1.9 7.6.9 3 3.3 4.4 3.3 7.9s-2.4 4.6-3.2 7.6c-.8 3 .4 5.6-1.8 7.7-2.2 2.2-4.7 1-7.6 1.9-3 .9-4.4 3.3-7.9 3.3s-4.6-2.4-7.6-3.2c-3-.8-5.6.4-7.7-1.8-2.2-2.2-1-4.7-1.9-7.6C5.9 29.6 3.5 28.2 3.5 24.7s2.4-4.6 3.2-7.6c.8-3-.4-5.6 1.8-7.7 2.2-2.2 4.7-1 7.6-1.9 3-.9 4.4-3.3 7.9-3.3z"/><circle cx="25" cy="25" r="15.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg>`;
+
+function chapterHead(no, title, desc) {
+  return `<header class="ch-head"><span class="ch-no">${no}</span><h2>${esc(title)}</h2>${desc ? `<p>${desc}</p>` : ''}</header>`;
+}
+
+function renderResult(r) {
+  const N = { c: r.npc || '캐릭터', u: r.pc || '유저' };
+  $('barId').textContent = r.id;
+  const bc = r.best.c >= 0 ? r.flowers.c[r.best.c] : null, bu = r.best.u >= 0 ? r.flowers.u[r.best.u] : null;
+  $('cover').innerHTML = `
+    <div class="cover-flowers" aria-hidden="true"><div>${bc ? flowerSVG(bc, { delay: 100 }) : ''}</div><div>${bu ? flowerSVG(bu, { delay: 300 }) : ''}</div></div>
+    <p class="kicker">FLORA FILE · No. ${esc(r.id)}</p>
+    <h1>${esc(N.c)}<em>&amp;</em>${esc(N.u)}</h1>
+    <p class="date">채집일 ${fmtDate(r.at)} · 두 사람의 꽃 표본첩</p>
+    <ul class="toc">
+      <li><a href="#ch1"><i>I</i>AI의 선정</a></li>
+      <li><a href="#ch2"><i>II</i>네 개의 시선</a></li>
+      <li><a href="#ch3"><i>III</i>세 개의 시선</a></li>
+      <li><a href="#ch4"><i>IV</i>꽃다발</a></li>
+    </ul>`;
+
+  // I. AI의 선정
+  const page = (s, base) => {
+    const list = r.flowers[s];
+    const specs = list.map((f, i) => {
+      const best = i === r.best[s];
+      const meta = [f.season, f.meaning && `꽃말 ${f.meaning}`].filter(Boolean).join(' · ');
+      return `<button class="spec" type="button" data-side="${s}" data-i="${i}" aria-pressed="${best}" style="--d:${base + i * 380}ms">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="spec-fig">${flowerSVG(f, { delay: base + i * 380 })}</span>
+        <span class="spec-label"><span class="no">No.${i + 1}</span><b>${esc(f.name)}</b>${f.en ? `<i>${esc(f.en)}</i>` : ''}${meta ? `<span class="meta">${esc(meta)}</span>` : ''}</span>
+        ${best ? `<span class="seal" aria-label="BEST">${SEAL('var(--seal)')}<span>BEST</span></span>` : ''}
+      </button>`;
+    }).join('');
+    return `<section class="page" data-side="${s}">
+      <header class="page-head"><span class="kicker">Specimens of</span><h3>${esc(N[s])}</h3><span class="pno">p. 0${s === 'c' ? 1 : 2}</span></header>
+      ${list.length ? `<div class="specs">${specs}</div><div class="note" id="note-${s}" aria-live="polite"></div>` : `<p class="empty-page">답에서 ${esc(N[s])}의 꽃을 찾지 못했어요.</p>`}
+    </section>`;
+  };
+  $('ch1').innerHTML = chapterHead('I', 'AI의 선정', `AI가 두 사람에게 어울리는 꽃을 세 송이씩 골랐어요. 가장 잘 어울리는 한 송이에는 도장을 찍었어요. 꽃을 누르면 고른 이유가 나와요.`) + `<div class="spread card">${page('c', 0)}${page('u', 1200)}</div>`;
+  for (const s of ['c', 'u']) if (r.flowers[s].length) selectSpec(s, Math.max(0, r.best[s]));
+
+  // II. 네 개의 시선
+  const ORDER = [['cs', 'c', 'c', true], ['cu', 'c', 'u', false], ['us', 'u', 'u', true], ['uc', 'u', 'c', false]];
+  const gazeCard = ([k, who, whom, self], i) => {
+    const g = r.gazes[k];
+    const head = `<span class="g-head"><b>${esc(N[who])}</b> → <b>${self ? '자신' : esc(N[whom])}</b></span>`;
+    if (!g) return `<div class="gaze"><div class="gaze-inner"><div class="face">${head}<p class="g-analysis">답에서 이 시선을 찾지 못했어요.</p></div></div></div>`;
+    const [t, tl] = answerType(g);
+    const fig = g.object ? `<div class="empty-spec">채집하지 못함<b>${esc(g.object)}</b></div>` : g.spec ? flowerSVG(g.spec, { sketch: t !== 'named', delay: 200 + i * 250 }) : '';
+    const real = g.object ? `<span class="g-real"><span>꽃 대신<b>${esc(g.object)}</b></span></span>` : g.spec ? `<span class="g-real"><span class="mini">${flowerSVG(g.spec, { stem: false, cls: 'mini' })}</span><span>실제 꽃<b>${esc(g.real)}${g.realEn ? ` <i style="font:italic 500 13px var(--disp);color:var(--dim)">${esc(g.realEn)}</i>` : ''}</b></span></span>` : '';
+    return `<div class="gaze" role="button" tabindex="0" aria-pressed="false" data-k="${k}" style="--d:${200 + i * 250}ms" aria-label="${esc(N[who])}가 보는 ${self ? '자신' : esc(N[whom])}. 눌러서 분석 보기">
+      <div class="gaze-inner">
+        <div class="face front">
+          ${head}
+          <div class="g-body"><div class="frame ${self ? 'mirror' : 'window'}">${fig}</div><p class="g-quote">“${esc(g.quote || '…')}”</p></div>
+          <span class="g-type" data-t="${t}"><i></i>${tl}</span>
+          <span class="g-hint">눌러서 뒤집기 ↻</span>
+        </div>
+        <div class="face back">
+          ${head}
+          ${real}
+          <p class="g-analysis">${esc(g.analysis || '분석이 없어요.')}</p>
+          <span class="g-hint">다시 눌러서 앞면 ↻</span>
+        </div>
+      </div>
+    </div>`;
+  };
+  $('ch2').innerHTML = chapterHead('II', '네 개의 시선', `두 사람이 자신과 서로를 무슨 꽃으로 보는지 남긴 한마디예요. 자신을 보는 칸은 거울, 상대를 보는 칸은 창문이에요. 카드를 누르면 뒤집혀 분석이 나와요.`) + `
+    <div class="gaze-grid">
+      <span class="corner"></span><div class="gaze-col-head">MIRROR<b>자신을 보는 시선</b></div><div class="gaze-col-head">WINDOW<b>상대를 보는 시선</b></div>
+      <div class="gaze-row-head">${esc(N.c)}<b>${esc(N.c)}의 눈</b></div>${gazeCard(ORDER[0], 0)}${gazeCard(ORDER[1], 1)}
+      <div class="gaze-row-head">${esc(N.u)}<b>${esc(N.u)}의 눈</b></div>${gazeCard(ORDER[2], 2)}${gazeCard(ORDER[3], 3)}
+    </div>`;
+
+  // III. 세 개의 시선 + 계절
+  const trio = (s) => {
+    const o = s === 'c' ? 'u' : 'c';
+    const best = r.best[s] >= 0 ? r.flowers[s][r.best[s]] : null;
+    const selfG = r.gazes[s + 's'], otherG = r.gazes[o + (s === 'c' ? 'c' : 'u')];
+    const items = [
+      { label: 'AI의 BEST', spec: best, name: best && best.name },
+      { label: `${N[s]} 자신`, spec: selfG && selfG.spec, name: selfG && (selfG.object ? `${selfG.object}` : selfG.real), object: selfG && selfG.object },
+      { label: `${N[o]}의 눈`, spec: otherG && otherG.spec, name: otherG && (otherG.object ? `${otherG.object}` : otherG.real), object: otherG && otherG.object },
+    ];
+    const key = (it) => (it.object ? 'obj:' + norm(it.name) : norm(it.name));
+    const pairs = [[0, 1], [1, 2], [0, 2]].filter(([a, b]) => items[a].name && items[b].name && key(items[a]) === key(items[b]));
+    const X = [100, 300, 500];
+    let th = '';
+    pairs.forEach(([a, b]) => { th += `<path class="knot" pathLength="1" style="stroke-dasharray:1;stroke:var(--seal)" d="M${X[a]} 40Q${(X[a] + X[b]) / 2} ${b - a === 2 ? -14 : 6} ${X[b]} 40" stroke-width="2"/>`; });
+    if (!pairs.length) th = `<path d="M100 40L500 40" style="stroke:var(--faint)" stroke-width="1.2" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>`;
+    const figs = items.map((it, i) => `<figure class="t-item"><span class="mini" style="--d:${300 + i * 250}ms">${it.object ? `<div class="empty-spec" style="aspect-ratio:.9">채집하지 못함<b>${esc(it.name)}</b></div>` : it.spec ? flowerSVG(it.spec, { delay: 300 + i * 250 }) : '<div class="empty-spec">없음</div>'}</span><figcaption><small>${esc(it.label)}</small><b>${esc(it.name || '—')}</b></figcaption></figure>`).join('');
+    let sum;
+    const L = (i) => esc(items[i].label), Nm = (i) => esc(items[i].name);
+    if (pairs.length === 3) sum = `세 시선이 모두 <em>${Nm(0)}</em>에서 만나요.`;
+    else if (pairs.length === 1) {
+      const [a, b] = pairs[0]; const c3 = [0, 1, 2].find((x) => x !== a && x !== b);
+      const rest = items[c3].name ? `${L(c3)}${jo(items[c3].label, '은', '는')} ${Nm(c3)}${jo(items[c3].name, '이에요', '예요')}` : `${L(c3)}의 답은 없어요`;
+      sum = `${L(a)}${jo(items[a].label, '과', '와')} ${L(b)}${jo(items[b].label, '이', '가')} <em>${Nm(a)}</em>에서 만나고, ${rest}.`;
+    } else sum = `세 시선이 모두 달라요. ${items.filter((it) => it.name).map((it) => `${esc(it.label)} · ${esc(it.name)}`).join(' / ')}`;
+    return `<div class="trio card"><h3>${esc(N[s])}${jo(N[s], '을', '를')} 보는 세 개의 시선</h3><div class="trio-row"><svg class="threads" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">${th}</svg>${figs}</div><p class="trio-sum">${sum}</p>${r.diff[s] ? `<blockquote class="diff">${esc(r.diff[s])}</blockquote>` : ''}</div>`;
+  };
+  $('ch3').innerHTML = chapterHead('III', '세 개의 시선', `한 사람을 두고 AI가 고른 꽃, 본인이 고른 꽃, 상대가 고른 꽃을 나란히 놓았어요. 같은 꽃끼리는 붉은 실로 이어져요.`) + `<div class="trios">${trio('c')}${trio('u')}</div>${seasonsBlock(r, N)}`;
+
+  // IV. 꽃다발
+  const bq = bouquetData(r);
+  $('ch4').innerHTML = chapterHead('IV', '꽃다발', '두 사람의 꽃을 한 다발로 엮었어요. 이미지로 저장할 수 있어요.') + `
+    <div class="bouquet card">
+      <div class="bq-art">${bouquetSVG(bq)}</div>
+      <div class="bq-text">
+        <p class="kicker">BOUQUET OF TWO</p>
+        <h3>${esc(bq.name)}</h3>
+        ${bq.note ? `<p>${esc(bq.note)}</p>` : ''}
+        <ul class="bq-list">${bq.items.map((it) => `<li>${esc(it.name)}</li>`).join('')}</ul>
+        <div class="ribbons"><span style="--r:${bq.ribbons[0]}">${esc(N.c)}의 리본</span><span style="--r:${bq.ribbons[1]}">${esc(N.u)}의 리본</span></div>
+        <div class="row" style="margin-top:20px"><button class="btn solid" type="button" data-act="png">이 꽃다발 이미지로 저장</button></div>
+      </div>
+    </div>`;
+}
+
+function answerType(g) {
+  if (g.object) return ['object', '꽃이 아닌 것을 댐'];
+  const q = norm(g.quote), real = norm(g.real);
+  if (real && (q.includes(real) || (real.length >= 2 && q.includes(real.slice(0, 2))))) return ['named', '꽃 이름을 댐'];
+  if (/(빨|붉|파랗|파란|노랗|노란|하얗|하얀|흰|분홍|보라|초록|푸른|까만|검은|색|작고|작은|커다란|큰|동그|뾰족|가시|향)/.test(g.quote)) return ['hint', '색·모양만 말함'];
+  return ['avoid', '꽃을 대지 않음'];
+}
+
+function selectSpec(s, i) {
+  const r = current;
+  const f = r.flowers[s][i];
+  document.querySelectorAll(`.spec[data-side="${s}"]`).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  const best = i === r.best[s];
+  $(`note-${s}`).innerHTML = `<div class="note-head"><small>No.${i + 1}</small>${esc(f.name)}${f.en ? `<small>${esc(f.en)}</small>` : ''}</div><p>${esc(f.why || '선정 이유가 없어요.')}</p>${best && r.bestWhy[s] ? `<p class="best-why">BEST · ${esc(r.bestWhy[s])}</p>` : ''}`;
+}
+
+function seasonsBlock(r, N) {
+  const pos = { 봄: 0, 여름: 90, 가을: 180, 겨울: 270 };
+  const list = [];
+  for (const s of ['c', 'u']) r.flowers[s].forEach((f, i) => { if (f.seasons.length) { const sx = f.seasons.reduce((t, x) => t + Math.cos((pos[x] * Math.PI) / 180), 0), sy = f.seasons.reduce((t, x) => t + Math.sin((pos[x] * Math.PI) / 180), 0); list.push({ s, f, i, a: ((Math.atan2(sy, sx) * 180) / Math.PI + 360) % 360 }); } });
+  if (!list.length) return '';
+  const used = {};
+  let dots = '', k = 0;
+  for (const it of list) {
+    const R = it.s === 'c' ? 104 : 72;
+    const key = it.s + Math.round(it.a);
+    const n = (used[key] = (used[key] || 0) + 1);
+    const off = n === 1 ? 0 : (n % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * (it.s === 'c' ? 16 : 23);
+    const a = ((it.a - 90 + off) * Math.PI) / 180;
+    const x = 140 + Math.cos(a) * R, y = 140 + Math.sin(a) * R;
+    dots += `<g class="s-dot" style="--i:${k++}"><circle cx="${F(x)}" cy="${F(y)}" r="9" style="fill:${it.s === 'u' ? it.f.color : 'var(--paper)'}" stroke="${it.f.color}" stroke-width="${it.s === 'c' ? 4 : 1.5}"/><circle cx="${F(x)}" cy="${F(y)}" r="${it.s === 'c' ? 11 : 9.6}" fill="none" style="stroke:var(--line2)" stroke-width="0.8"/></g>`;
+  }
+  const arcs = ['봄', '여름', '가을', '겨울'].map((nm, i) => {
+    const a = (i * 90 - 90) * Math.PI / 180;
+    return `<text x="${F(140 + Math.cos(a) * 132)}" y="${F(140 + Math.sin(a) * 132 + 5)}" text-anchor="middle" font-size="13" style="fill:var(--dim)" font-family="Gowun Batang, serif">${nm}</text>`;
+  }).join('');
+  const sum = (s) => { const set = [...new Set(r.flowers[s].flatMap((f) => f.seasons))]; return set.length ? `${N[s]}의 꽃은 ${set.join('·')}` : ''; };
+  const line = [sum('c'), sum('u')].filter(Boolean).join(', ') + '에 피어요.';
+  const shared = r.flowers.c.flatMap((f) => f.seasons).filter((x) => r.flowers.u.some((g) => g.seasons.includes(x)));
+  return `<div class="seasons card">
+    <svg viewBox="-28 -6 336 292" role="img" aria-label="두 사람의 꽃이 피는 계절"><circle cx="140" cy="140" r="104" fill="none" style="stroke:var(--line2)" stroke-width="1"/><circle cx="140" cy="140" r="72" fill="none" style="stroke:var(--line2)" stroke-width="1" stroke-dasharray="2 4"/><path d="M140 20V260M20 140H260" style="stroke:var(--line)" stroke-width="1"/>${arcs}${dots}</svg>
+    <div><span class="kicker">IN BLOOM</span><h3>피는 계절</h3><p>${esc(line)} ${shared.length ? `두 사람의 꽃이 함께 피는 계절은 ${esc([...new Set(shared)].join('·'))}이에요.` : '두 사람의 꽃은 같은 계절에 피지 않아요.'}</p>
+    <div class="legend"><span>바깥 고리 · ${esc(N.c)}</span><span>안쪽 고리 · ${esc(N.u)}</span></div></div>
+  </div>`;
+}
+
+/* ---------- 꽃다발 ---------- */
+function bouquetData(r) {
+  const all = [...r.flowers.c, ...r.flowers.u, ...Object.values(r.gazes).filter((g) => g.spec).map((g) => g.spec)];
+  const find = (name) => all.find((f) => norm(f.name) === norm(name));
+  let items;
+  const b = r.bouquet;
+  if (b && b.flowers.length) items = b.flowers.map((n, i) => find(n) || specOf(n, '', null, '', 'bq' + i));
+  else {
+    const bc = r.flowers.c[r.best.c], bu = r.flowers.u[r.best.u];
+    items = [bc, bu, ...r.flowers.c, ...r.flowers.u].filter((f, i, arr) => f && arr.findIndex((x) => x && norm(x.name) === norm(f.name)) === i);
+  }
+  items = items.slice(0, 7);
+  const rib = (b && b.ribbons.length >= 2) ? b.ribbons : [(r.flowers.c[r.best.c] || {}).color || '#9b2c2c', (r.flowers.u[r.best.u] || {}).color || '#6f8fd8'];
+  return { name: (b && b.name) || '두 사람의 다발', note: (b && b.note.replace(/\)\s*$/, '')) || '', items, ribbons: rib };
+}
+function bouquetSVG(bq, exp) {
+  const n = bq.items.length;
+  const kx = 300, ky = 470;
+  let defs = '', heads = '', stems = '';
+  const order = bq.items.map((f, i) => ({ f, i, a: n === 1 ? 0 : -34 + (68 * i) / (n - 1) })).sort((p, q) => Math.abs(q.a) - Math.abs(p.a));
+  order.forEach(({ f, i, a }, k) => {
+    const R = 300 - Math.abs(a) * 1.6 + ((i * 37) % 3) * 14;
+    const rad = (a * Math.PI) / 180;
+    const x = kx + Math.sin(rad) * R, y = ky - Math.cos(rad) * R;
+    const d = drawFlower({ ...f, seed: (f.seed || 1) + 7 }, { stem: false });
+    defs += d.defs;
+    stems += `<path class="stem" pathLength="1" d="M${F(x)} ${F(y + 20)}Q${F(kx + Math.sin(rad) * R * 0.4)} ${F(ky - Math.cos(rad) * R * 0.4)} ${kx + (i - (n - 1) / 2) * 3} ${ky}" fill="none" stroke="#5d7a4b" stroke-width="2.6" stroke-linecap="round"/>`;
+    heads += `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a * 0.6)}) scale(1.1) translate(-100 -92)">${d.body}</g>`;
+  });
+  let below = '';
+  for (let i = 0; i < n; i++) below += `<path d="M${kx + (i - (n - 1) / 2) * 3} ${ky}L${kx + (i - (n - 1) / 2) * 6} 640" stroke="#5d7a4b" stroke-width="2.6" stroke-linecap="round"/>`;
+  const night = document.body.classList.contains('night');
+  const paper = night ? 'rgba(214,238,226,0.10)' : '#d9c4a1', paperEdge = night ? 'rgba(214,238,226,0.35)' : '#b39a73', flap = night ? 'rgba(214,238,226,0.16)' : '#cfb891';
+  const [r1, r2] = bq.ribbons;
+  const bow = `<g class="bq-bow"><path d="M${kx} ${ky}C${kx - 70} ${ky - 46} ${kx - 82} ${ky + 18} ${kx} ${ky}Z" fill="${r1}" stroke="${mix(r1, '#000000', 0.3)}" stroke-width="1"/><path d="M${kx} ${ky}C${kx + 70} ${ky - 46} ${kx + 82} ${ky + 18} ${kx} ${ky}Z" fill="${r2}" stroke="${mix(r2, '#000000', 0.3)}" stroke-width="1"/><path d="M${kx - 4} ${ky}C${kx - 18} ${ky + 40} ${kx - 34} ${ky + 70} ${kx - 52} ${ky + 104}L${kx - 40} ${ky + 104}C${kx - 26} ${ky + 76} ${kx - 10} ${ky + 44} ${kx} ${ky}Z" fill="${r1}"/><path d="M${kx + 4} ${ky}C${kx + 18} ${ky + 40} ${kx + 34} ${ky + 70} ${kx + 52} ${ky + 104}L${kx + 40} ${ky + 104}C${kx + 26} ${ky + 76} ${kx + 10} ${ky + 44} ${kx} ${ky}Z" fill="${r2}"/><circle cx="${kx}" cy="${ky}" r="9" fill="${mix(r1, r2, 0.5)}"/></g>`;
+  const attrs = exp ? 'xmlns="http://www.w3.org/2000/svg" width="1200" height="1320"' : 'class="flower" style="--c:#ffffff"';
+  return `<svg ${attrs} viewBox="0 0 600 660" aria-hidden="true"><defs>${defs}</defs>
+    <g class="bq-wrap"><path d="M130 250L470 250L340 640L260 640Z" fill="${paper}" stroke="${paperEdge}" stroke-width="1.2"/></g>
+    ${stems}${below}${heads}
+    <g class="bq-wrap"><path d="M190 420L410 420L338 640L262 640Z" fill="${flap}" stroke="${paperEdge}" stroke-width="1.2"/><path d="M300 420L300 640" stroke="${paperEdge}" stroke-width="0.8" opacity="0.5"/></g>
+    ${bow}</svg>`;
+}
+
+/* ================================================================
+ * 연출: 장이 보이면 핀다
+ * ================================================================ */
+const io = new IntersectionObserver((en) => { for (const e of en) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.12 });
+function bloomAll() {
+  const els = [...document.querySelectorAll('#result .chapter')];
+  els.forEach((el) => { el.classList.remove('in'); io.unobserve(el); });
+  void document.body.offsetWidth;
+  if (REDUCE) { els.forEach((el) => el.classList.add('in')); return; }
+  els.forEach((el) => io.observe(el));
+}
+
+/* ---------- 상호작용 ---------- */
+document.addEventListener('click', (e) => {
+  const sp = e.target.closest('.spec');
+  if (sp) { selectSpec(sp.dataset.side, +sp.dataset.i); return; }
+  const gz = e.target.closest('.gaze[data-k]');
+  if (gz) { gz.setAttribute('aria-pressed', String(gz.getAttribute('aria-pressed') !== 'true')); return; }
+  const pn = e.target.closest('[data-act="png"]');
+  if (pn) savePng();
+});
+document.addEventListener('keydown', (e) => {
+  const gz = e.target.closest && e.target.closest('.gaze[data-k]');
+  if (gz && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gz.click(); }
+});
+
+/* ---------- 밤의 온실 ---------- */
+function setMode(night, save = true) {
+  document.body.classList.toggle('night', night);
+  document.body.classList.toggle('day', !night);
+  $('mode').setAttribute('aria-pressed', String(night));
+  $('modeLabel').textContent = night ? '압화 표본첩' : '밤의 온실';
+  $('modeIcon').setAttribute('d', night ? 'M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z' : 'M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z');
+  document.querySelector('meta[name="theme-color"]').content = night ? '#0a0f0d' : '#eee6d7';
+  if (save) { try { localStorage.setItem(MODE_KEY, night ? 'night' : 'day'); } catch {} }
+  if (current) { const bq = document.querySelector('.bq-art'); if (bq) bq.innerHTML = bouquetSVG(bouquetData(current)); }
+  pollen(night);
+}
+$('mode').addEventListener('click', () => setMode(!document.body.classList.contains('night')));
+
+let pollenRaf = 0;
+function pollen(on) {
+  const cv = $('pollen');
+  cancelAnimationFrame(pollenRaf);
+  cv.hidden = !on || REDUCE;
+  if (cv.hidden) return;
+  const cx = cv.getContext('2d');
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const rnd = mulberry(42);
+  const parts = Array.from({ length: 46 }, () => ({ x: rnd(), y: rnd(), r: 0.6 + rnd() * 1.8, v: 0.00012 + rnd() * 0.0003, s: rnd() * 6.28, a: 0.25 + rnd() * 0.5 }));
+  const tick = (t) => {
+    pollenRaf = requestAnimationFrame(tick);
+    if (document.hidden) return;
+    const w = innerWidth, h = innerHeight;
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.y -= p.v; if (p.y < -0.02) { p.y = 1.02; p.x = rnd(); }
+      const x = (p.x + Math.sin(t / 2400 + p.s) * 0.012) * w, y = p.y * h;
+      cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283);
+      cx.fillStyle = `rgba(255, 238, 196, ${p.a * (0.6 + 0.4 * Math.sin(t / 900 + p.s))})`;
+      cx.shadowColor = 'rgba(255, 230, 170, .8)'; cx.shadowBlur = 6;
+      cx.fill();
+    }
+  };
+  pollenRaf = requestAnimationFrame(tick);
+}
+
+/* ================================================================
+ * 처음 화면
+ * ================================================================ */
+function toast(msg, ms = 2400) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { el.hidden = true; }, ms);
+}
+const store = {
+  get() { try { const v = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); return v && typeof v.text === 'string' ? v : null; } catch { return null; } },
+  set(v) { try { localStorage.setItem(STORE_KEY, JSON.stringify(v)); } catch {} },
+};
+$('prompt').textContent = PROMPT;
+$('heroFlowers').innerHTML = [['동백', '#b3262e'], ['은방울꽃', '#f1f0e8'], ['물망초', '#7fa7e0']].map(([n, c], i) => `<div>${flowerSVG(specOf(n, '', c, '', 'hero'), { delay: 200 + i * 450 })}</div>`).join('');
+
+let answer = '';
+function accept(raw) {
+  const text = String(raw || '').trim();
+  const err = $('err');
+  if (!text) { err.textContent = '붙여넣을 내용이 없어요.'; err.hidden = false; return; }
+  const out = parseFlora(text);
+  if (out.error) { err.textContent = out.error; err.hidden = false; $('go').disabled = true; return; }
+  const r = out.result;
+  answer = text;
+  err.hidden = true;
+  $('answer').value = text;
+  $('answer').hidden = true;
+  $('stepPaste').dataset.state = 'done';
+  const nG = Object.keys(r.gazes).length;
+  $('got').innerHTML = `✓ ${esc(r.npc || '캐릭터')} &amp; ${esc(r.pc || '유저')} · 꽃 ${r.flowers.c.length + r.flowers.u.length}송이 · 시선 ${nG}개${r.bouquet ? ' · 꽃다발' : ''}<button class="link" type="button" id="redo">다시 넣기</button>`;
+  $('got').hidden = false;
+  $('go').disabled = false;
+}
+$('got').addEventListener('click', (e) => { if (e.target.id === 'redo') { answer = ''; $('got').hidden = true; $('go').disabled = true; $('stepPaste').dataset.state = 'todo'; $('answer').hidden = false; $('answer').focus(); } });
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); }
+}
+$('copyOoc').addEventListener('click', async () => { await copyText(PROMPT); $('stepCopy').dataset.state = 'done'; toast('OOC를 복사했어요. 채팅에 보내 주세요'); });
+$('peek').addEventListener('click', (e) => { const p = $('prompt'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', String(!p.hidden)); e.currentTarget.textContent = p.hidden ? 'OOC 내용 보기' : 'OOC 내용 닫기'; });
+$('paste').addEventListener('click', async () => {
+  try { const t = await navigator.clipboard.readText(); accept(t); }
+  catch { $('answer').hidden = false; $('answer').focus(); toast('아래 칸에 직접 붙여넣어 주세요'); }
+});
+$('manual').addEventListener('click', () => { $('answer').hidden = false; $('answer').focus(); });
+$('answer').addEventListener('paste', () => setTimeout(() => accept($('answer').value)));
+$('answer').addEventListener('change', () => { if ($('answer').value.trim()) accept($('answer').value); });
+$('go').addEventListener('click', () => { if (!answer) return; const at = Date.now(); store.set({ text: answer, at }); run(answer, at); });
+$('sample').addEventListener('click', () => run(SAMPLE));
+$('resume').addEventListener('click', () => { const v = store.get(); if (v) run(v.text, v.at); });
+$('back').addEventListener('click', goHome);
+$('brand').addEventListener('click', (e) => { e.preventDefault(); if (!SAVED) goHome(); else window.scrollTo(0, 0); });
+$('rebloom').addEventListener('click', () => { window.scrollTo({ top: 0 }); bloomAll(); });
+
+function run(text, at) {
+  const out = parseFlora(text);
+  if (out.error) return toast(out.error);
+  const r = out.result;
+  r.text = text;
+  r.at = at || Date.now();
+  current = r;
+  renderResult(r);
+  $('home').hidden = true;
+  $('result').hidden = false;
+  for (const id of ['rebloom', 'savePng']) $(id).hidden = false;
+  $('saveHtml').hidden = !!SAVED;
+  document.title = `${r.npc || '캐릭터'} & ${r.pc || '유저'} · FLORA FILE`;
+  window.scrollTo(0, 0);
+  bloomAll();
+}
+function goHome() {
+  current = null;
+  $('result').hidden = true;
+  $('home').hidden = false;
+  for (const id of ['rebloom', 'savePng', 'saveHtml']) $(id).hidden = true;
+  $('resume').hidden = !store.get();
+  document.title = 'FLORA FILE · 두 사람의 꽃 표본첩';
+  window.scrollTo(0, 0);
+}
+
+/* ================================================================
+ * 저장: HTML 한 장 · 이미지
+ * ================================================================ */
+function readSaved() {
+  const el = document.getElementById('ff-saved');
+  if (!el) return null;
+  try { const v = JSON.parse(el.textContent); return v && typeof v.text === 'string' ? v : null; } catch { return null; }
+}
+const SAVED = readSaved();
+const homeUrl = () => (/^https?:$/.test(location.protocol) ? location.href.split('#')[0] : (SAVED && SAVED.home) || '');
+const cleanName = (s) => String(s || '').replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_').replace(/\s+/g, ' ').trim();
+const inApp = () => /KAKAOTALK|Instagram|FBAN|FBAV|\bLine\/|NAVER\(inapp|DaumApps|everytimeApp|Twitter/i.test(navigator.userAgent);
+const after = (msg) => (inApp() ? '앱 안 브라우저에서는 저장이 막힐 수 있어요. 크롬이나 사파리로 열어 주세요' : msg);
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.hidden = true;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+const fileBase = (r) => `FLORA-FILE_${cleanName(r.npc || '캐릭터')}-${cleanName(r.pc || '유저')}_${r.id}`;
+
+function savedHtml(r) {
+  const doc = new DOMParser().parseFromString(PRISTINE, 'text/html');
+  const old = doc.getElementById('ff-saved');
+  if (old) old.remove();
+  const s = doc.createElement('script');
+  s.type = 'application/json';
+  s.id = 'ff-saved';
+  s.textContent = JSON.stringify({ text: r.text, at: r.at, home: homeUrl(), mode: document.body.classList.contains('night') ? 'night' : 'day' }).replace(/</g, '\\u003c');
+  doc.getElementById('ff-main').before(s);
+  doc.title = `${r.npc || '캐릭터'} & ${r.pc || '유저'} · FLORA FILE ${r.id}`;
+  doc.head.prepend(doc.createComment(` FLORA FILE 꽃 표본첩 저장본 · ${r.id} · ${fmtDate(r.at)} `));
+  return '<!doctype html>\n' + doc.documentElement.outerHTML;
+}
+$('saveHtml').addEventListener('click', () => {
+  if (!current) return;
+  try { download(new Blob([savedHtml(current)], { type: 'text/html;charset=utf-8' }), fileBase(current) + '.html'); toast(after('표본첩을 HTML로 저장했어요. 열면 꽃이 다시 피어요')); }
+  catch (e) { console.error(e); toast('저장하지 못했어요. 다시 눌러 주세요'); }
+});
+$('savePng').addEventListener('click', () => savePng());
+
+function wrapText(cx, text, maxW) {
+  const out = [];
+  let line = '';
+  for (const word of String(text).split(/(\s+)/)) {
+    const test = line + word;
+    if (cx.measureText(test).width <= maxW || !line) { line = test; continue; }
+    if (cx.measureText(word.trim()).width > maxW) {
+      for (const ch of word) { if (cx.measureText(line + ch).width > maxW) { out.push(line); line = ch; } else line += ch; }
+    } else { out.push(line.trim()); line = word.trim(); }
+  }
+  if (line.trim()) out.push(line.trim());
+  return out;
+}
+let pngBusy = false;
+async function savePng() {
+  if (!current || pngBusy) return;
+  pngBusy = true;
+  $('savePng').disabled = true;
+  try {
+    const r = current, N = { c: r.npc || '캐릭터', u: r.pc || '유저' };
+    const night = document.body.classList.contains('night');
+    try { await Promise.all(['italic 600 64px "Cormorant Garamond"', '700 52px "Gowun Batang"', '400 24px "Gowun Batang"', '400 22px "Courier Prime"'].map((f) => document.fonts.load(f))); } catch {}
+    const W = 1080, H = 1350;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const cx = cv.getContext('2d');
+    const ink = night ? '#e8efe9' : '#2a241f', dim = night ? '#a2b3a9' : '#6b6157', seal = night ? '#e6a194' : '#9b2c2c';
+    cx.fillStyle = night ? '#0a0f0d' : '#eee6d7';
+    cx.fillRect(0, 0, W, H);
+    const rnd = mulberry(7);
+    if (night) {
+      const g = cx.createRadialGradient(W / 2, -100, 50, W / 2, -100, 1100); g.addColorStop(0, 'rgba(120,180,145,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      cx.strokeStyle = 'rgba(214,238,226,.05)'; cx.lineWidth = 1; for (let x = 0; x <= W; x += 135) { cx.beginPath(); cx.moveTo(x + 0.5, 0); cx.lineTo(x + 0.5, H); cx.stroke(); } for (let y = 0; y <= H; y += 135) { cx.beginPath(); cx.moveTo(0, y + 0.5); cx.lineTo(W, y + 0.5); cx.stroke(); }
+      for (let i = 0; i < 70; i++) { cx.fillStyle = `rgba(255,238,196,${0.2 + rnd() * 0.5})`; cx.beginPath(); cx.arc(rnd() * W, rnd() * H, 0.8 + rnd() * 2, 0, 6.283); cx.fill(); }
+    } else {
+      for (let i = 0; i < 9000; i++) { cx.fillStyle = `rgba(92,70,45,${rnd() * 0.06})`; cx.fillRect(rnd() * W, rnd() * H, 1.4, 1.4); }
+      cx.strokeStyle = 'rgba(42,36,31,.25)'; cx.lineWidth = 1.5; cx.strokeRect(40, 40, W - 80, H - 80);
+      cx.strokeStyle = 'rgba(42,36,31,.12)'; cx.strokeRect(52, 52, W - 104, H - 104);
+    }
+    cx.textAlign = 'center';
+    cx.fillStyle = ink; cx.font = 'italic 600 62px "Cormorant Garamond", serif'; cx.fillText('Flora File', W / 2, 136);
+    cx.fillStyle = dim; cx.font = '400 21px "Courier Prime", monospace'; cx.fillText(`No. ${r.id} · ${fmtDate(r.at)}`, W / 2, 176);
+    cx.fillStyle = ink; cx.font = '700 50px "Gowun Batang", serif';
+    const t1 = N.c, t2 = N.u, amp = '  &  ';
+    const w1 = cx.measureText(t1).width, w2 = cx.measureText(t2).width;
+    cx.font = 'italic 500 44px "Cormorant Garamond", serif'; const wa = cx.measureText(amp).width;
+    let x0 = W / 2 - (w1 + wa + w2) / 2;
+    cx.textAlign = 'left';
+    cx.font = '700 50px "Gowun Batang", serif'; cx.fillStyle = ink; cx.fillText(t1, x0, 250);
+    cx.font = 'italic 500 44px "Cormorant Garamond", serif'; cx.fillStyle = seal; cx.fillText(amp, x0 + w1, 250);
+    cx.font = '700 50px "Gowun Batang", serif'; cx.fillStyle = ink; cx.fillText(t2, x0 + w1 + wa, 250);
+    const bq = bouquetData(r);
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bouquetSVG(bq, true));
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+    if (night) { cx.shadowColor = 'rgba(220,255,235,.35)'; cx.shadowBlur = 26; }
+    cx.drawImage(img, W / 2 - 330, 280, 660, 726);
+    cx.shadowBlur = 0;
+    cx.textAlign = 'center';
+    cx.fillStyle = ink; cx.font = '700 40px "Gowun Batang", serif'; cx.fillText(bq.name, W / 2, 1060);
+    cx.fillStyle = dim; cx.font = '400 23px "Gowun Batang", serif';
+    const lines = wrapText(cx, bq.note, 820).slice(0, 3);
+    if (wrapText(cx, bq.note, 820).length > 3) lines[2] = lines[2].replace(/.{0,2}$/, '…');
+    lines.forEach((l, i) => cx.fillText(l, W / 2, 1106 + i * 38));
+    const bc = r.flowers.c[r.best.c], bu = r.flowers.u[r.best.u];
+    cx.fillStyle = seal; cx.font = '400 21px "Courier Prime", "Gowun Batang", monospace';
+    cx.fillText([bc && `${N.c} · ${bc.name}`, bu && `${N.u} · ${bu.name}`].filter(Boolean).join('     '), W / 2, 1250);
+    cx.fillStyle = dim; cx.font = '400 17px "Courier Prime", monospace'; cx.fillText('FLORA FILE · @gimyunseul92364', W / 2, 1292);
+    const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+    download(blob, fileBase(r) + '.png');
+    toast(after('꽃다발 이미지를 저장했어요'));
+  } catch (e) { console.error(e); toast('이미지를 만들지 못했어요. 다시 눌러 주세요'); }
+  finally { pngBusy = false; $('savePng').disabled = false; }
+}
+
+/* ---------- 시작 ---------- */
+let mode = null;
+try { mode = localStorage.getItem(MODE_KEY); } catch {}
+setMode((SAVED && SAVED.mode ? SAVED.mode : mode) === 'night', false);
+$('resume').hidden = !store.get();
+if (SAVED) {
+  $('back').hidden = true;
+  if (SAVED.home) { $('origin').href = SAVED.home; $('origin').hidden = false; }
+  run(SAVED.text, SAVED.at);
+}
+})();
+</script>
+</body>
+</html>
