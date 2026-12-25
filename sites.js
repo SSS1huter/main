@@ -30,7 +30,7 @@ const GROUPS = [
     { dir: "unlocked", name: "UNLOCKED", desc: "폰 통째로 보기", find: "언락 폰 털기", ready: false },
     { dir: "flip-side-x", name: "FLIP SIDE X", desc: "캐릭터 트위터", find: "플립사이드 뒷계", ready: false },
     { dir: "flip-side-insta", name: "FLIP SIDE INSTA", desc: "캐릭터 인스타", find: "플립사이드 본계", ready: false },
-    { dir: "last-call", name: "LAST CALL", desc: "만취 문자", find: "라스트콜 술주정 카톡", ready: false },
+    { dir: "last-call", name: "LAST CALL", desc: "만취 문자", find: "라스트콜 술주정 카톡", ready: true },
     { dir: "recap", name: "리캡", desc: "시청 기록", find: "recap", ready: false },
     { dir: "love-recap", name: "러브 리캡", desc: "연애판 리캡", find: "love recap", ready: false }
   ]}
