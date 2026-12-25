@@ -2,7 +2,7 @@
    dir: 폴더 이름 / name: 이름 / desc: 짧은 설명 / find: 검색용 다른 이름 / ready: 파일을 넣었으면 true */
 const GROUPS = [
   { name: "감정·관계", color: "#b9545c", files: [
-    { dir: "room-4-u", name: "ROOM 4 U", desc: "애정 네 분류", find: "룸포유 하트 심장", ready: false },
+    { dir: "room-4-u", name: "ROOM 4 U", desc: "애정 네 분류", find: "룸포유 하트 심장", ready: true },
     { dir: "what-are-we", name: "WHAT ARE WE", desc: "관계성 고찰", find: "왓아위", ready: false },
     { dir: "flora-file", name: "FLORA FILE", desc: "어울리는 꽃", find: "플로라 파일", ready: true },
     { dir: "echo-lab", name: "ECHO LAB", desc: "감정을 소리로", find: "에코랩 음향", ready: false }
