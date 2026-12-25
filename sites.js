@@ -12,11 +12,11 @@ const GROUPS = [
     { dir: "handle-with-fear", name: "HANDLE WITH FEAR", desc: "인외 관리 지침", find: "핸들위드피어 나폴리탄 괴담", ready: true }
   ]},
   { name: "커플 체크", color: "#a3621a", files: [
-    { dir: "check-mate", name: "CHECK♡MATE", desc: "커플 체크리스트", find: "체크메이트", ready: false },
+    { dir: "check-mate", name: "CHECK♡MATE", desc: "커플 체크리스트", find: "체크메이트", ready: true },
     { dir: "hold-me", name: "HOLD ME", desc: "애착 욕구", find: "홀드미", ready: false },
     { dir: "hands-off", name: "HANDS OFF", desc: "이성 허용 목록", find: "핸즈오프", ready: false },
     { dir: "leaf-me-alone", name: "LEAF ME ALONE", desc: "애사친 범위표", find: "깻잎", ready: false },
-    { dir: "no-comment", name: "NO COMMENT", desc: "열애설 반응", find: "노코멘트 가십", ready: false },
+    { dir: "no-comment", name: "NO COMMENT", desc: "열애설 반응", find: "노코멘트 가십", ready: true },
     { dir: "touch-and-go", name: "TOUCH & GO", desc: "신체 접촉 권한", find: "터치앤고", ready: true }
   ]},
   { name: "보고서·평가", color: "#2f6f73", files: [
