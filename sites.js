@@ -9,7 +9,7 @@ const GROUPS = [
   ]},
   { name: "세계관·공간", color: "#5b6b4a", files: [
     { dir: "open-house", name: "OPEN HOUSE", desc: "집 평면도", find: "오픈하우스 인테리어", ready: false },
-    { dir: "handle-with-fear", name: "HANDLE WITH FEAR", desc: "인외 관리 지침", find: "핸들위드피어 나폴리탄 괴담", ready: false }
+    { dir: "handle-with-fear", name: "HANDLE WITH FEAR", desc: "인외 관리 지침", find: "핸들위드피어 나폴리탄 괴담", ready: true }
   ]},
   { name: "커플 체크", color: "#a3621a", files: [
     { dir: "check-mate", name: "CHECK♡MATE", desc: "커플 체크리스트", find: "체크메이트", ready: false },
