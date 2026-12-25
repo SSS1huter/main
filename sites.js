@@ -23,7 +23,7 @@ const GROUPS = [
     { dir: "lift-me", name: "LIFT ME", desc: "부양력", find: "리프트미", ready: false },
     { dir: "human-error", name: "HUMAN ERROR", desc: "인간성 품질 검사", find: "휴먼에러", ready: false },
     { dir: "net-worth-it", name: "NET WORTH IT", desc: "자산내역", find: "넷워스잇", ready: false },
-    { dir: "no-returns", name: "NO RETURNS", desc: "이상형 부합도", find: "노리턴즈", ready: false },
+    { dir: "no-returns", name: "NO RETURNS", desc: "이상형 부합도", find: "노리턴즈", ready: true },
     { dir: "happy-you-year", name: "HAPPY YOU YEAR", desc: "연말 만족도 조사", find: "해피유이어", ready: true }
   ]},
   { name: "폰·SNS", color: "#4a62a0", files: [
