@@ -5,7 +5,7 @@ const GROUPS = [
     { dir: "room-4-u", name: "ROOM 4 U", desc: "애정 네 분류", find: "룸포유 하트 심장", ready: true },
     { dir: "what-are-we", name: "WHAT ARE WE", desc: "관계성 고찰", find: "왓아위", ready: true },
     { dir: "flora-file", name: "FLORA FILE", desc: "어울리는 꽃", find: "플로라 파일", ready: true },
-    { dir: "echo-lab", name: "ECHO LAB", desc: "감정을 소리로", find: "에코랩 음향", ready: false }
+    { dir: "echo-lab", name: "ECHO LAB", desc: "감정을 소리로", find: "에코랩 음향", ready: true }
   ]},
   { name: "세계관·공간", color: "#5b6b4a", files: [
     { dir: "open-house", name: "OPEN HOUSE", desc: "집 평면도", find: "오픈하우스 인테리어", ready: true },
@@ -27,9 +27,9 @@ const GROUPS = [
     { dir: "happy-you-year", name: "HAPPY YOU YEAR", desc: "연말 만족도 조사", find: "해피유이어", ready: true }
   ]},
   { name: "폰·SNS", color: "#4a62a0", files: [
-    { dir: "unlocked", name: "UNLOCKED", desc: "폰 통째로 보기", find: "언락 폰 털기", ready: false },
-    { dir: "flip-side-x", name: "FLIP SIDE X", desc: "캐릭터 트위터", find: "플립사이드 뒷계", ready: false },
-    { dir: "flip-side-insta", name: "FLIP SIDE INSTA", desc: "캐릭터 인스타", find: "플립사이드 본계", ready: false },
+    { dir: "unlocked", name: "UNLOCKED", desc: "폰 통째로 보기", find: "언락 폰 털기", ready: true },
+    { dir: "flip-side-x", name: "FLIP SIDE X", desc: "캐릭터 트위터", find: "플립사이드 뒷계", ready: true },
+    { dir: "flip-side-insta", name: "FLIP SIDE INSTA", desc: "캐릭터 인스타", find: "플립사이드 본계", ready: true },
     { dir: "last-call", name: "LAST CALL", desc: "만취 문자", find: "라스트콜 술주정 카톡", ready: true },
     { dir: "recap", name: "리캡", desc: "시청 기록", find: "recap", ready: false },
     { dir: "love-recap", name: "러브 리캡", desc: "연애판 리캡", find: "love recap", ready: false }
