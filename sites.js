@@ -17,7 +17,7 @@ const GROUPS = [
     { dir: "hands-off", name: "HANDS OFF", desc: "이성 허용 목록", find: "핸즈오프", ready: false },
     { dir: "leaf-me-alone", name: "LEAF ME ALONE", desc: "애사친 범위표", find: "깻잎", ready: false },
     { dir: "no-comment", name: "NO COMMENT", desc: "열애설 반응", find: "노코멘트 가십", ready: false },
-    { dir: "touch-and-go", name: "TOUCH & GO", desc: "신체 접촉 권한", find: "터치앤고", ready: false }
+    { dir: "touch-and-go", name: "TOUCH & GO", desc: "신체 접촉 권한", find: "터치앤고", ready: true }
   ]},
   { name: "보고서·평가", color: "#2f6f73", files: [
     { dir: "lift-me", name: "LIFT ME", desc: "부양력", find: "리프트미", ready: false },
