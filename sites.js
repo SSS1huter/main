@@ -20,7 +20,7 @@ const GROUPS = [
     { dir: "touch-and-go", name: "TOUCH & GO", desc: "신체 접촉 권한", find: "터치앤고", ready: true }
   ]},
   { name: "보고서·평가", color: "#2f6f73", files: [
-    { dir: "lift-me", name: "LIFT ME", desc: "부양력", find: "리프트미", ready: false },
+    { dir: "lift-me", name: "LIFT ME", desc: "부양력", find: "리프트미", ready: true },
     { dir: "human-error", name: "HUMAN ERROR", desc: "인간성 품질 검사", find: "휴먼에러", ready: false },
     { dir: "net-worth-it", name: "NET WORTH IT", desc: "자산내역", find: "넷워스잇", ready: false },
     { dir: "no-returns", name: "NO RETURNS", desc: "이상형 부합도", find: "노리턴즈", ready: true },
